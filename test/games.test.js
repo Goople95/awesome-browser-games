@@ -260,6 +260,12 @@ describe('the card from the ad exchange', () => {
     expect([by('driving', 'flying'), by('puzzle', ''), by('New', '')]).toEqual([null, null, null]);
     expect([pickFor(null, ['kind:racing']), pickFor({ cards: [], own }, ['kind:racing'])]).toEqual([null, null]);
   });
+  test('the whole card is the link, and Report stays above it', () => {
+    const css = readFileSync(new URL('../public/style.css', import.meta.url), 'utf8');
+    expect(css).toMatch(/\.ad \{ position:relative \}/);
+    expect(css).toMatch(/\.ad h3 a::after \{[^}]*position:absolute; inset:0/);
+    expect(css).toMatch(/\.ad \.report \{ position:relative; z-index:1/);
+  });
   test('it is marked as sponsored and is only on the home list', () => {
     const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
     expect(app).toContain("rel: 'sponsored noopener'");
