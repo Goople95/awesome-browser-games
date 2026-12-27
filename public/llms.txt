@@ -4,6 +4,7 @@
 
 ## Read the list
 
+- [Description of the API](https://games.flisk.si/openapi.json): OpenAPI 3.1, both files with every field.
 - [All games](https://games.flisk.si/catalog.json): JSON with `id`, `title`, `author`, `url`, `category`, `kind`, `about`, `play`, `madeWith`, `description`, `added` and `embed` for each game.
 - [What the labels mean](https://games.flisk.si/kinds.json): every kind of game, and the words for `about` and `play`.
 - One game's page: `https://games.flisk.si/play/<id>`.
