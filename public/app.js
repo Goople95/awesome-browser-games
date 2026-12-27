@@ -35,7 +35,14 @@ function kindAd() {
   return kindAds.get(key);
 }
 
-const savedKey = () => `saved:${user?.login || ''}`;
+// Saved games stay in this browser, for each account by its GitHub number: a name can change.
+const savedKey = () => `saved:${user?.id || ''}`;
+function adoptSaved() {
+  const old = user && store.get(`saved:${user.login}`, null);
+  if (!old) return;
+  if (store.get(savedKey(), null) === null) store.set(savedKey(), old);
+  if (store.get(savedKey(), null) !== null) try { localStorage.removeItem(`saved:${user.login}`); } catch {}
+}
 const isSaved = (id) => store.get(savedKey(), []).includes(id);
 function toggleSaved(id) {
   const list = store.get(savedKey(), []);
@@ -300,7 +307,11 @@ function account() {
   return [
     el('img', { class: 'avatar', src: `https://github.com/${user.login}.png?size=64`, alt: '' }),
     el('span', { class: 'login' }, user.login),
-    el('button', { type: 'button', class: 'pill', onclick: async () => { await fetch('/auth/out', { method: 'POST' }); user = null; $('#account').replaceChildren(...account()); render(); } }, 'Sign out'),
+    el('button', { type: 'button', class: 'pill', onclick: async () => {
+      const res = await fetch('/auth/out', { method: 'POST', headers: { 'x-flisk-account': String(user.id) } });
+      if (res.status === 409) return location.reload(); // another account since a switch in another tab: show that one
+      user = null; $('#switch').hidden = true; $('#account').replaceChildren(...account()); render();
+    } }, 'Sign out'),
   ];
 }
 
@@ -336,6 +347,8 @@ try {
   view.replaceChildren(empty('Could not load the games', 'Reload the page to try again.'));
 }
 user = await me;
+adoptSaved();
+$('#switch').hidden = !user;
 $('#account').replaceChildren(...account());
 if (user && location.pathname === '/saved') render();
 if (new URLSearchParams(location.search).get('signin') === 'failed') toast('Sign-in did not work. Try again.');

@@ -116,7 +116,7 @@ describe('sign-in', () => {
     const res = await done(s.state, await token(), s.cookie);
     expect(res.headers.get('location')).toBe('/saved');
     const cookie = cookiePair(res, '__Host-games_session');
-    expect((await (await call('/api/me', { headers: { cookie } })).json()).user).toEqual({ login: 'octocat' });
+    expect((await (await call('/api/me', { headers: { cookie } })).json()).user).toEqual({ login: 'octocat', id: 1 });
     await call('/auth/out', { method: 'POST', headers: { cookie, origin: 'https://games.flisk.si' } });
     expect((await (await call('/api/me', { headers: { cookie } })).json()).user).toBeNull();
   });
@@ -131,6 +131,23 @@ describe('sign-in', () => {
   });
   test('sign-out needs this site as origin', async () => {
     expect((await call('/auth/out', { method: 'POST', headers: { origin: 'https://evil.example' } })).status).toBe(403);
+  });
+  test('Switch account opens the picker, and the session before it ends when the other account is in', async () => {
+    const enter = async (claims, was = '') => { const s = await start(); return cookiePair(await done(s.state, await token(claims), [s.cookie, was].filter(Boolean).join('; ')), '__Host-games_session'); };
+    const ada = await enter({ login: 'ada', id: 1 });
+    const res = await call('/auth/start?switch=1', { headers: { cookie: ada } });
+    expect(new URL(res.headers.get('location')).searchParams.get('prompt')).toBe('select_account');
+    expect(res.headers.getSetCookie().some((c) => c.startsWith('__Host-games_session='))).toBe(false);
+    expect(new URL((await call('/auth/start')).headers.get('location')).searchParams.has('prompt')).toBe(false);
+    const ben = await enter({ login: 'ben', id: 2 }, ada);
+    const who = async (cookie) => (await (await call('/api/me', { headers: { cookie } })).json()).user;
+    expect(await who(ada)).toBeNull();
+    expect(await who(ben)).toEqual({ login: 'ben', id: 2 });
+    const out = (as) => call('/auth/out', { method: 'POST', headers: { cookie: ben, origin: 'https://games.flisk.si', 'x-flisk-account': as } });
+    expect((await out('1')).status).toBe(409);
+    expect(await who(ben)).toEqual({ login: 'ben', id: 2 });
+    expect((await out('2')).status).toBe(200);
+    expect(await who(ben)).toBeNull();
   });
   test('next stays on this site', () => {
     for (const bad of ['//evil.example', 'https://evil.example', '/\\evil.example', null]) expect(safePath(bad)).toBe('/');

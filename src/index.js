@@ -33,7 +33,9 @@ export async function handle(req, env, deps = {}) {
     const back = new URL('/auth/done', origin);
     back.searchParams.set('s', state);
     const next = safePath(url.searchParams.get('next'));
-    return redirect(`${env.LOGIN_ORIGIN}/start?return=${encodeURIComponent(back.href)}`, [cookie(STATE, `${state}.${next}`, 600)]);
+    // Switch account: the account picker. The session of now stays until the other sign-in is complete.
+    const pick = url.searchParams.get('switch') === '1' ? '&prompt=select_account' : '';
+    return redirect(`${env.LOGIN_ORIGIN}/start?return=${encodeURIComponent(back.href)}${pick}`, [cookie(STATE, `${state}.${next}`, 600)]);
   }
 
   if (url.pathname === '/auth/done') {
@@ -44,11 +46,15 @@ export async function handle(req, env, deps = {}) {
     if (!who) return redirect('/?signin=failed', [cookie(STATE, '', 0)]);
     const id = rand();
     await env.SESSIONS.put(id, JSON.stringify(who), { expirationTtl: SESSION_SECONDS });
+    if (validSid) await env.SESSIONS.delete(sid); // nobody can reach the session before this one any more
     return redirect(safePath(next), [cookie(SESSION, id, SESSION_SECONDS), cookie(STATE, '', 0)]);
   }
 
   if (url.pathname === '/auth/out') {
     if (req.method !== 'POST' || req.headers.get('origin') !== origin) return json({ error: 'not allowed' }, 403);
+    // A page that was opened as one account does not sign out another that was switched to later (flisk-sh/connectors ADR 0133, rule 3).
+    const as = req.headers.get('x-flisk-account'), now = as && validSid ? await env.SESSIONS.get(sid, 'json') : null;
+    if (now && String(now.id) !== as) return json({ error: 'You switched to another account in another tab. Nobody was signed out.' }, 409);
     if (validSid) await env.SESSIONS.delete(sid);
     const res = json({ ok: true });
     res.headers.append('set-cookie', cookie(SESSION, '', 0));
@@ -58,7 +64,7 @@ export async function handle(req, env, deps = {}) {
   if (url.pathname === '/api/me') {
     // Every page asks this once, so the card for the list comes with it.
     const [user, ad] = await Promise.all([validSid ? env.SESSIONS.get(sid, 'json') : null, placeAnswer(deps)]);
-    return json({ user: user ? { login: user.login } : null, ad });
+    return json({ user: user ? { login: user.login, id: user.id } : null, ad });
   }
 
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/auth/')) return json({ error: 'not found' }, 404);

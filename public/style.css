@@ -17,6 +17,7 @@ header { position:sticky; top:0; z-index:5; height:68px; display:flex; align-ite
 aside { position:sticky; top:68px; float:left; box-sizing:border-box; height:calc(100vh - 68px); width:240px; display:flex; flex-direction:column; gap:4px; padding:20px 10px; border-right:1px solid var(--line) }
 aside p { margin:14px 14px 6px; color:var(--muted); font-size:13px }
 aside a { display:flex; gap:14px; padding:11px 14px; border-radius:12px }
+aside a[hidden] { display:none }
 aside a:hover, aside a[aria-current] { background:var(--panel) }
 #theme { margin-top:auto }
 flisk-footer { clear:both; position:relative; z-index:6 }
