@@ -67,6 +67,8 @@ export async function handle(req, env, deps = {}) {
     return json({ user: user ? { login: user.login, id: user.id } : null, ad });
   }
 
+  // Games has no API. Without this the page would come back with 200, and a tool would take it for a description (platform ADR 0022).
+  if (url.pathname === '/openapi.json') return json({ error: 'Flisk Games has no API.' }, 404);
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/auth/')) return json({ error: 'not found' }, 404);
   return env.ASSETS.fetch(req);
 }
