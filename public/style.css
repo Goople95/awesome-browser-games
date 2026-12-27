@@ -39,7 +39,8 @@ main { margin-left:240px; min-height:calc(100vh - 68px) }
 .ad h3 a::after { content:""; position:absolute; inset:0 } /* the whole card is the link; Report lies above it */
 .ad .report { position:relative; z-index:1; text-decoration:underline }
 .avatar { flex:none; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; background:#6d5ef6; color:#fff; font-weight:700 }
-.watch { display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:36px; padding:24px 30px }
+.watch { display:grid; grid-template-columns:minmax(0,1fr) 400px; grid-template-rows:auto 1fr; gap:0 36px; padding:24px 30px }
+.watch .next { grid-column:2; grid-row:1 / span 2 }
 .frame { display:block; width:100%; aspect-ratio:16/10; max-height:calc(100vh - 230px); min-height:360px; border:1px solid var(--line); border-radius:16px; background:#000 }
 .poster { position:relative; overflow:hidden }
 .poster img { width:100%; height:100%; object-fit:contain }
@@ -84,7 +85,13 @@ body.playing-max { overflow:hidden }
 .empty h2 { color:var(--text) }
 #toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); padding:10px 18px; border-radius:99px; background:var(--inv); color:var(--invtext); opacity:0; pointer-events:none; transition:opacity .2s }
 #toast.on { opacity:1 }
-@media (max-width:1000px) { .watch { grid-template-columns:1fr } }
+@media (max-width:1000px) {
+  .watch { grid-template-columns:minmax(0,1fr); gap:20px }
+  .watch .next { grid-column:1; grid-row:auto }
+  .next .row { display:flex; gap:14px; overflow-x:auto; padding:4px 4px 10px; margin-bottom:10px } /* one row to swipe, so the text about the game stays near */
+  .next .card { display:block; flex:none; width:200px; margin:0 }
+  .next .meta { margin-top:8px }
+}
 @media (max-width:760px) {
   header { gap:8px; padding:0 10px }
   .logo { margin:0; font-size:0 }
@@ -98,7 +105,6 @@ body.playing-max { overflow:hidden }
   .grid { grid-template-columns:1fr; padding:16px }
   .watch { padding:12px; gap:20px }
   .frame { aspect-ratio:3/4; max-height:70vh }
-  .next .card { grid-template-columns:130px minmax(0,1fr) }
 }
 .prose table { border-collapse:collapse; width:100%; margin:16px 0 }
 .prose td, .prose th { border-top:1px solid #8884; padding:6px 8px; text-align:left; vertical-align:top; font-size:14px }
