@@ -344,9 +344,3 @@ describe('up next (docs/adr/0002)', () => {
     expect(app).toMatch(/class: 'watch' \},\n\s+frame,\n\s+el\('div', \{ class: 'next' \}/);
   });
 });
-
-test('/openapi.json is 404, not the page with 200, and the Worker is asked before the files', async () => {
-  const res = await call('/openapi.json');
-  expect([res.status, res.headers.get('content-type')]).toEqual([404, 'application/json']);
-  expect(Bun.TOML.parse(await Bun.file(new URL('../wrangler.toml', import.meta.url)).text()).assets.run_worker_first).toContain('/openapi.json');
-});

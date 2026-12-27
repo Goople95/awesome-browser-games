@@ -37,6 +37,10 @@ Each game's page also asks its author "Is this your game?" and links to the exch
 
 GitHub sign-in goes through [flisk-sh/login](https://github.com/flisk-sh/login). This repo holds no secrets: it checks the login token with a public key and keeps sessions in Cloudflare KV. Saved games stay in the visitor's browser.
 
+## API
+
+Two files that anyone may read: `/catalog.json` and `/kinds.json`. `/openapi.json` (`public/openapi.json`) describes them.
+
 ## Run, test, deploy
 
 ```bash
