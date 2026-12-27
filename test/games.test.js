@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { handle, safePath } from '../src/index.js';
 import { pickAd, pickFor, topicsOfList } from '../public/ad.js';
 import { canonicalOf } from '../public/address.js';
+import { NEXT, upNext } from '../public/next.js';
 import { placeAnswer } from '../src/ads.js';
 
 const catalog = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url)));
@@ -312,4 +313,34 @@ test('each page names its own address for search engines, and never the home pag
   // The same HTML goes out for every path, so nothing in it may name one page.
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   expect(html).not.toMatch(/og:url|rel="canonical"/);
+});
+
+describe('up next (docs/adr/0002)', () => {
+  const ids = (list) => list.map((g) => g.id);
+  const g = (id, kind, ...about) => ({ id, kind, about });
+
+  test('the same kind comes first, then the same group, then the same subject', () => {
+    const list = [g('page', 'other/page'), g('sea', 'puzzle/word', 'space'), g('flying', 'driving/flying'), g('racer', 'driving/racing'), g('here', 'driving/racing', 'space')];
+    expect(ids(upNext(list, list[4]))).toEqual(['racer', 'flying', 'sea', 'page']);
+  });
+  test('playing on goes through every game of a kind before it comes back', () => {
+    for (const kind of new Set(catalog.map((x) => x.kind))) {
+      const all = catalog.filter((x) => x.kind === kind);
+      if (all.length < 2) continue;
+      const seen = new Set();
+      for (let at = all[0]; !seen.has(at.id); at = upNext(catalog, at)[0]) seen.add(at.id);
+      expect([kind, [...seen].sort()]).toEqual([kind, ids(all).sort()]);
+    }
+  });
+  test('every game offers twelve others, never itself', () => {
+    for (const game of catalog) {
+      const next = ids(upNext(catalog, game));
+      expect(new Set(next).size).toBe(NEXT);
+      expect(next).not.toContain(game.id);
+    }
+  });
+  test('the row comes right after the player in the page, so it is below it on a phone', () => {
+    const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+    expect(app).toMatch(/class: 'watch' \},\n\s+frame,\n\s+el\('div', \{ class: 'next' \}/);
+  });
 });

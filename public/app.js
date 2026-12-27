@@ -1,5 +1,6 @@
 import { AFTER, https, LEAST, pickAd, pickFor, topicsOfList } from '/ad.js';
 import { canonicalOf } from '/address.js';
+import { upNext } from '/next.js';
 
 const $ = (sel) => document.querySelector(sel);
 const view = $('#view');
@@ -231,14 +232,25 @@ function invitation(game) {
     el('a', { href: 'https://ads.flisk.si/', target: '_blank', rel: 'noopener' }, 'Get your game shown'));
 }
 
+// "All games" means all: no filter or search from earlier in the visit.
+function showAll(e) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return; // a new tab starts without them anyway
+  category = 'All';
+  part = made = '';
+  $('#search').value = '';
+}
+
 function play(game) {
   const frame = player(game);
   const saveLabel = () => [icon(isSaved(game.id) ? 'saved' : 'save'), isSaved(game.id) ? 'Saved' : 'Save'];
   const save = el('button', { type: 'button', class: 'pill', onclick: () => { toggleSaved(game.id); save.replaceChildren(...saveLabel()); } }, ...saveLabel());
-  const others = games.filter((g) => g.id !== game.id);
   return [el('div', { class: 'watch' },
+    frame,
+    el('div', { class: 'next' },
+      el('h2', {}, 'Up next'),
+      el('div', { class: 'row' }, ...upNext(games, game).map(card)),
+      el('a', { class: 'pill', href: '/', 'data-nav': '', onclick: showAll }, 'All games')),
     el('section', {},
-      frame,
       el('h1', {}, game.title),
       el('div', { class: 'actions' },
         el('span', { class: 'avatar' }, game.author.replace(/^@/, '')[0]),
@@ -251,10 +263,7 @@ function play(game) {
         el('a', { class: 'pill', href: `https://github.com/flisk-sh/games/issues/new?template=report-game.yml&title=${encodeURIComponent(`Report: ${game.id}`)}&game=${encodeURIComponent(`${location.origin}/play/${game.id}`)}`, target: '_blank', rel: 'noopener', title: 'Tell us this game is illegal, copied, shows personal data or is not safe for children' }, 'Report this game')),
       el('p', { class: 'about' }, game.description),
       game.post && el('p', { class: 'credit' }, `Made and hosted by ${game.author}. Listed from their post, not made by Flisk.`),
-      invitation(game)),
-    el('div', { class: 'next' },
-      el('h2', {}, 'Up next'),
-      ...others.map(card)))];
+      invitation(game)))];
 }
 
 function feed() {
