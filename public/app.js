@@ -2,9 +2,28 @@ import { AFTER, https, LEAST, pickAd, pickFor, topicsOfList } from '/ad.js';
 import { canonicalOf } from '/address.js';
 import { upNext } from '/next.js';
 import { homeOrder } from '/order.js';
+import { addressOf, choiceCookies, HTML_LANG, LANGS, pickLang, split, translate } from '/lang.js';
 
 const $ = (sel) => document.querySelector(sel);
 const view = $('#view');
+
+// The language of this visit. An address with a prefix (/zh/, /fr/) keeps it on every link; without one the visitor's own is used.
+const inAddress = split(location.pathname)[0];
+const lang = pickLang({ pathname: location.pathname, search: location.search, cookie: document.cookie, languages: navigator.languages });
+let dictionary = {};
+const words = lang === 'en' ? null : import(`/i18n/${lang}.js`).then((m) => { dictionary = m; document.documentElement.lang = HTML_LANG[lang]; }).catch(() => {});
+// A key with " (button)" tells two uses of one English word apart; English drops it.
+const t = (text, values) => translate(dictionary.text, text, values).replace(' (button)', '');
+const link = (path) => addressOf(inAddress, path);
+const here = () => split(location.pathname)[1];
+const about = (game) => dictionary.games?.[game.id] ?? game.description;
+
+// The page's own words: what is in index.html, and the language menu.
+function shell() {
+  for (const node of document.querySelectorAll('[data-t]')) node.textContent = t(node.dataset.t);
+  for (const node of document.querySelectorAll('[data-t-label]')) node.setAttribute('aria-label', t(node.dataset.tLabel));
+  $('#search').placeholder = t('Search');
+}
 
 // All catalog text goes in as text nodes, never HTML.
 function el(tag, props = {}, ...children) {
@@ -78,11 +97,11 @@ function thumb(game, props = {}) {
 function kindName(game) {
   const [top, sub] = String(game.kind || '').split('/');
   const name = kinds[top]?.kinds[sub];
-  return name ? `${kinds[top].label}: ${name}` : game.category;
+  return name ? t('{group}: {kind}', { group: t(kinds[top].label), kind: t(name) }) : t(game.category);
 }
 
 function card(game) {
-  return el('a', { class: 'card', href: `/play/${game.id}`, 'data-nav': '', onpointerenter: () => warm(game), ontouchstart: () => warm(game) },
+  return el('a', { class: 'card', href: link(`/play/${game.id}`), 'data-nav': '', onpointerenter: () => warm(game), ontouchstart: () => warm(game) },
     thumb(game, { loading: 'lazy' }),
     el('div', { class: 'meta' },
       el('span', { class: 'avatar' }, game.author.replace(/^@/, '')[0]),
@@ -102,7 +121,7 @@ function adCard(c) {
       el('div', {},
         el('h3', {}, el('a', out, c.title)),
         el('p', {}, c.text),
-        el('p', {}, el('b', { class: 'label' }, c.label), ` · ${c.by}`, https(c.report) && ' · ', https(c.report) && el('a', { class: 'report', href: c.report, target: '_blank', rel: 'noopener' }, 'Report')))));
+        el('p', {}, el('b', { class: 'label' }, c.label), ` · ${c.by}`, https(c.report) && ' · ', https(c.report) && el('a', { class: 'report', href: c.report, target: '_blank', rel: 'noopener' }, t('Report'))))));
 }
 
 const empty = (title, text) => el('div', { class: 'empty' }, el('h2', {}, title), el('p', {}, text));
@@ -113,7 +132,7 @@ function grid(list, emptyTitle, emptyText) {
 
 function matches(game) {
   const q = $('#search').value.trim().toLowerCase();
-  return !q || `${game.title} ${game.author} ${kindName(game)} ${(game.about || []).join(' ')} ${game.madeWith || ''} ${game.description}`.toLowerCase().includes(q);
+  return !q || `${game.title} ${game.author} ${kindName(game)} ${game.kind || ''} ${(game.about || []).join(' ')} ${game.madeWith || ''} ${game.description} ${about(game)}`.toLowerCase().includes(q);
 }
 
 function home() {
@@ -128,7 +147,7 @@ function home() {
   if (!models.includes(made)) made = '';
   if (made) list = list.filter((g) => g.madeWith === made);
   const inside = kinds[category] ? Object.entries(kinds[category].kinds).filter(([k]) => has(games, (g) => g.kind)(`${category}/${k}`)) : [];
-  const cards = grid(list, 'No games found', 'Try another search or category.');
+  const cards = grid(list, t('No games found'), t('Try another search or category.'));
   if (arriving) cards.classList.add('arrive');
   arriving = false;
   const plain = !made && !$('#search').value.trim(); // no card beside what somebody searched for
@@ -137,12 +156,12 @@ function home() {
   const fits = partners && kinds[category] && plain && list.length >= LEAST ? kindAd() : null;
   if (fits) cards.insertBefore(adCard(fits), cards.children[AFTER] ?? null);
   return [
-    row('Kinds of games', [
-      ...['All', 'New'].map((name) => chip(name, category === name, () => { category = name; part = ''; })),
-      ...Object.entries(kinds).filter(([k]) => has(games, top)(k)).map(([k, v]) => chip(v.label, category === k, () => { category = k; part = ''; })),
+    row(t('Kinds of games'), [
+      ...['All', 'New'].map((name) => chip(t(name), category === name, () => { category = name; part = ''; })),
+      ...Object.entries(kinds).filter(([k]) => has(games, top)(k)).map(([k, v]) => chip(t(v.label), category === k, () => { category = k; part = ''; })),
     ]),
-    inside.length > 1 && row(`Kinds of ${kinds[category].label}`, inside.map(([k, name]) => chip(name, part === k, () => { part = part === k ? '' : k; }))),
-    models.length > 0 && row('Made with', models.map((name) => chip(`Made with ${name}`, made === name, () => { made = made === name ? '' : name; }))),
+    inside.length > 1 && row(t('Kinds of {kind}', { kind: t(kinds[category].label) }), inside.map(([k, name]) => chip(t(name), part === k, () => { part = part === k ? '' : k; }))),
+    models.length > 0 && row(t('Made with'), models.map((name) => chip(t('Made with {model}', { model: name }), made === name, () => { made = made === name ? '' : name; }))),
     cards,
   ];
 }
@@ -188,20 +207,20 @@ function player(game) {
   if (!game.embed) {
     return el('a', { class: 'frame poster', href: game.url, target: '_blank', rel: 'noopener' },
       game.thumb ? el('img', { src: game.thumb, alt: '', referrerpolicy: 'no-referrer' }) : el('span', { class: 'poster-title' }, game.title),
-      el('span', { class: 'pill play' }, icon('out'), `Play on ${host(game.url)}`));
+      el('span', { class: 'pill play' }, icon('out'), t('Play on {host}', { host: host(game.url) })));
   }
   const cover = el('div', { class: 'cover' },
     game.thumb ? el('img', { src: game.thumb, alt: '', referrerpolicy: 'no-referrer' }) : el('span', { class: 'poster-title' }, game.title),
-    el('span', { class: 'loading' }, el('span', { class: 'spinner' }), 'Loading game'));
+    el('span', { class: 'loading' }, el('span', { class: 'spinner' }), t('Loading game')));
   const frame = el('iframe', { class: 'game', src: game.url, title: game.title, loading: 'eager', allow: 'fullscreen; gamepad; autoplay; pointer-lock', allowfullscreen: '', sandbox: 'allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-forms' });
   frame.addEventListener('load', () => cover.classList.add('gone'));
   const stage = el('div', { class: 'frame stage' }, frame, cover);
-  const corner = el('button', { type: 'button', class: 'fs', 'aria-label': 'Fullscreen', title: 'Fullscreen (F)', onclick: () => setFull(stage, !isFull(stage)) }, icon('full'));
+  const corner = el('button', { type: 'button', class: 'fs', 'aria-label': t('Fullscreen'), title: t('Fullscreen (F)'), onclick: () => setFull(stage, !isFull(stage)) }, icon('full'));
   stage.append(corner);
   const sync = () => {
     const on = isFull(stage);
     corner.replaceChildren(icon(on ? 'exit' : 'full'));
-    corner.setAttribute('aria-label', on ? 'Exit fullscreen' : 'Fullscreen');
+    corner.setAttribute('aria-label', on ? t('Exit fullscreen') : t('Fullscreen'));
     document.body.classList.toggle('playing-max', stage.classList.contains('max'));
   };
   document.addEventListener('fullscreenchange', sync);
@@ -229,18 +248,18 @@ function warm(game) {
 }
 
 async function share(game) {
-  const link = `${location.origin}/play/${game.id}`;
+  const url = `${location.origin}${link(`/play/${game.id}`)}`;
   try {
-    if (navigator.share) await navigator.share({ title: game.title, url: link });
-    else { await navigator.clipboard.writeText(link); toast('Link copied'); }
+    if (navigator.share) await navigator.share({ title: game.title, url });
+    else { await navigator.clipboard.writeText(url); toast(t('Link copied')); }
   } catch {}
 }
 
 // For the author, who may find their game here: a way into the ad exchange. Not on the games we host ourselves.
 function invitation(game) {
   if (host(game.url).endsWith('.flisk.si')) return null;
-  return el('p', { class: 'invite' }, el('b', {}, 'Is this your game?'), ' Show our small card on your site, and we show yours in our list of games. It is free. ',
-    el('a', { href: 'https://ads.flisk.si/', target: '_blank', rel: 'noopener' }, 'Get your game shown'));
+  return el('p', { class: 'invite' }, el('b', {}, t('Is this your game?')), t(' Show our small card on your site, and we show yours in our list of games. It is free. '),
+    el('a', { href: 'https://ads.flisk.si/', target: '_blank', rel: 'noopener' }, t('Get your game shown')));
 }
 
 // "All games" means all: no filter or search from earlier in the visit.
@@ -253,68 +272,77 @@ function showAll(e) {
 
 function play(game) {
   const frame = player(game);
-  const saveLabel = () => [icon(isSaved(game.id) ? 'saved' : 'save'), isSaved(game.id) ? 'Saved' : 'Save'];
+  const saveLabel = () => [icon(isSaved(game.id) ? 'saved' : 'save'), isSaved(game.id) ? t('Saved (button)') : t('Save')];
   const save = el('button', { type: 'button', class: 'pill', onclick: () => { toggleSaved(game.id); save.replaceChildren(...saveLabel()); } }, ...saveLabel());
   return [el('div', { class: 'watch' },
     frame,
     el('div', { class: 'next' },
-      el('h2', {}, 'Up next'),
+      el('h2', {}, t('Up next')),
       el('div', { class: 'row' }, ...upNext(games, game).map(card)),
-      el('a', { class: 'pill', href: '/', 'data-nav': '', onclick: showAll }, 'All games')),
+      el('a', { class: 'pill', href: link('/'), 'data-nav': '', onclick: showAll }, t('All games'))),
     el('section', {},
       el('h1', {}, game.title),
       el('div', { class: 'actions' },
         el('span', { class: 'avatar' }, game.author.replace(/^@/, '')[0]),
         el('strong', {}, game.author),
         el('span', { class: 'spacer' }),
-        game.embed && el('button', { type: 'button', class: 'pill accent', onclick: () => frame.full(true) }, icon('full'), 'Fullscreen'),
-        game.post && el('a', { class: 'pill', href: game.post, target: '_blank', rel: 'noopener', title: 'The author\'s post on X' }, icon('post'), 'Author'),
-        el('button', { type: 'button', class: 'pill', onclick: () => share(game) }, icon('share'), 'Share'),
+        game.embed && el('button', { type: 'button', class: 'pill accent', onclick: () => frame.full(true) }, icon('full'), t('Fullscreen')),
+        game.post && el('a', { class: 'pill', href: game.post, target: '_blank', rel: 'noopener', title: t('The author\'s post on X') }, icon('post'), t('Author')),
+        el('button', { type: 'button', class: 'pill', onclick: () => share(game) }, icon('share'), t('Share')),
         save,
-        el('a', { class: 'pill', href: `https://github.com/flisk-sh/awesome-browser-games/issues/new?template=report-game.yml&title=${encodeURIComponent(`Report: ${game.id}`)}&game=${encodeURIComponent(`${location.origin}/play/${game.id}`)}`, target: '_blank', rel: 'noopener', title: 'Tell us this game is illegal, copied, shows personal data or is not safe for children' }, 'Report this game')),
-      el('p', { class: 'about' }, game.description),
-      game.post && el('p', { class: 'credit' }, `Made and hosted by ${game.author}. Listed from their post, not made by Flisk.`),
+        el('a', { class: 'pill', href: `https://github.com/flisk-sh/awesome-browser-games/issues/new?template=report-game.yml&title=${encodeURIComponent(`Report: ${game.id}`)}&game=${encodeURIComponent(`${location.origin}/play/${game.id}`)}`, target: '_blank', rel: 'noopener', title: t('Tell us this game is illegal, copied, shows personal data or is not safe for children') }, t('Report this game'))),
+      el('p', { class: 'about' }, about(game)),
+      game.post && el('p', { class: 'credit' }, t('Made and hosted by {author}. Listed from their post, not made by Flisk.', { author: game.author })),
       invitation(game)))];
 }
 
 function feed() {
   return [el('div', { class: 'feed' }, ...order.filter(matches).map((g) => el('article', {},
-    el('a', { href: `/play/${g.id}`, 'data-nav': '' }, thumb(g, { loading: 'lazy' }), el('h3', {}, g.title)),
-    el('p', {}, g.description))))];
+    el('a', { href: link(`/play/${g.id}`), 'data-nav': '' }, thumb(g, { loading: 'lazy' }), el('h3', {}, g.title)),
+    el('p', {}, about(g)))))];
 }
 
 function how() {
   return [el('div', { class: 'prose' },
-    el('h1', {}, 'How Games works'),
-    el('p', {}, 'Games is a list of browser games and playable pages. Each one is hosted by its own author.'),
-    el('p', {}, 'The games that people opened most come first. The others are in a new order each time.'),
-    el('p', {}, 'The whole catalog is one file, catalog.json. To add a game, open a pull request that adds an entry to it.'),
-    el('p', {}, 'Sign in with GitHub to keep a saved list under your name. Saved games stay in this browser.'),
-    el('p', {}, 'One card in the list comes from another site or from Flisk, and says so. We show theirs and they show ours. Nobody pays, and we do not use what you play to choose it.'),
-    el('a', { class: 'pill', href: 'https://ads.flisk.si/', target: '_blank', rel: 'noopener' }, 'Get your site shown'),
-    el('a', { class: 'pill light', href: 'https://github.com/flisk-sh/awesome-browser-games#add-a-game', target: '_blank', rel: 'noopener' }, '＋ Add a game'))];
+    el('h1', {}, t('How Games works')),
+    el('p', {}, t('Games is a list of browser games and playable pages. Each one is hosted by its own author.')),
+    el('p', {}, t('The games that people opened most come first. The others are in a new order each time.')),
+    el('p', {}, t('The whole catalog is one file, catalog.json. To add a game, open a pull request that adds an entry to it.')),
+    el('p', {}, t('Sign in with GitHub to keep a saved list under your name. Saved games stay in this browser.')),
+    el('p', {}, t('One card in the list comes from another site or from Flisk, and says so. We show theirs and they show ours. Nobody pays, and we do not use what you play to choose it.')),
+    el('a', { class: 'pill', href: 'https://ads.flisk.si/', target: '_blank', rel: 'noopener' }, t('Get your site shown')),
+    el('a', { class: 'pill light', href: 'https://github.com/flisk-sh/awesome-browser-games#add-a-game', target: '_blank', rel: 'noopener' }, t('＋ Add a game')))];
 }
 
 function render() {
-  const path = location.pathname;
+  const path = here();
   const game = path.startsWith('/play/') ? games.find((g) => g.id === path.slice(6)) : null;
   let content;
   if (path === '/') content = home().filter(Boolean);
   else if (game) content = play(game);
   else if (path === '/feed') content = feed();
-  else if (path === '/saved') content = [grid(games.filter((g) => isSaved(g.id) && matches(g)), 'Nothing saved yet', 'Press Save on a game to keep it here.')];
+  else if (path === '/saved') content = [grid(games.filter((g) => isSaved(g.id) && matches(g)), t('Nothing saved yet'), t('Press Save on a game to keep it here.'))];
   else if (path === '/how') content = how();
-  else content = [empty('Page not found', 'That game is not in the catalog.')];
+  else content = [empty(t('Page not found'), t('That game is not in the catalog.'))];
   view.replaceChildren(...content);
-  document.title = game ? `${game.title} · Flisk Games` : 'Flisk Games · Play in your browser';
-  document.querySelector('link[rel=canonical]')?.remove();
-  const address = canonicalOf(path, game);
-  if (address) document.head.append(el('link', { rel: 'canonical', href: address }));
+  document.title = game ? t('{title} · Flisk Games', { title: game.title }) : t('Flisk Games · Play in your browser');
+  for (const old of document.querySelectorAll('link[rel=canonical], link[rel=alternate][hreflang]')) old.remove();
+  const address = canonicalOf(path, game, inAddress);
+  if (address) {
+    document.head.append(el('link', { rel: 'canonical', href: address }));
+    for (const code of [...Object.keys(LANGS), 'x-default']) document.head.append(el('link', { rel: 'alternate', hreflang: code, href: canonicalOf(path, game, code === 'x-default' ? '' : code) }));
+  }
+  // Switching account comes back to the page it left, in its language.
+  $('#switch').setAttribute('href', `/auth/start?switch=1&next=${encodeURIComponent(location.pathname)}`);
+  for (const a of document.querySelectorAll('a[data-lang]')) {
+    a.setAttribute('href', a.dataset.lang === 'en' ? `${path}?lang=en` : addressOf(a.dataset.lang, path));
+    a.toggleAttribute('aria-current', a.dataset.lang === lang);
+  }
   document.body.classList.toggle('watching', Boolean(game));
-  for (const a of document.querySelectorAll('aside a[data-nav]')) a.toggleAttribute('aria-current', a.getAttribute('href') === path);
+  for (const a of document.querySelectorAll('aside a[data-nav]')) a.toggleAttribute('aria-current', a.getAttribute('href') === link(path));
 }
 
-function go(path, rearrange = path === '/') {
+function go(path, rearrange = path === link('/')) {
   history.pushState(null, '', path);
   // Each visit to Home is a new arrangement. Back keeps the one that was left.
   if (rearrange) arrange();
@@ -325,7 +353,7 @@ function go(path, rearrange = path === '/') {
 function account() {
   if (!user) {
     const next = encodeURIComponent(location.pathname);
-    return [el('a', { class: 'pill accent', href: `/auth/start?next=${next}`, onclick: (e) => { e.currentTarget.href = `/auth/start?next=${encodeURIComponent(location.pathname)}`; } }, 'Sign in with GitHub')];
+    return [el('a', { class: 'pill accent', href: `/auth/start?next=${next}`, onclick: (e) => { e.currentTarget.href = `/auth/start?next=${encodeURIComponent(location.pathname)}`; } }, t('Sign in with GitHub'))];
   }
   return [
     el('img', { class: 'avatar', src: `https://github.com/${user.login}.png?size=64`, alt: '' }),
@@ -334,7 +362,7 @@ function account() {
       const res = await fetch('/auth/out', { method: 'POST', headers: { 'x-flisk-account': String(user.id) } });
       if (res.status === 409) return location.reload(); // another account since a switch in another tab: show that one
       user = null; $('#switch').hidden = true; $('#account').replaceChildren(...account()); render();
-    } }, 'Sign out'),
+    } }, t('Sign out')),
   ];
 }
 
@@ -345,7 +373,8 @@ document.addEventListener('click', (e) => {
   go(a.getAttribute('href'));
 });
 addEventListener('popstate', render);
-$('#search').addEventListener('input', () => { if (location.pathname.startsWith('/play/') || location.pathname === '/how' || location.pathname === '/privacy') go('/', false); else render(); });
+$('#search').addEventListener('input', () => { if (here().startsWith('/play/') || here() === '/how' || here() === '/privacy') go(link('/'), false); else render(); });
+for (const a of document.querySelectorAll('a[data-lang]')) a.addEventListener('click', () => { for (const c of choiceCookies(a.dataset.lang, location.hostname)) document.cookie = c; });
 $('#menu').addEventListener('click', () => document.body.classList.toggle('menu'));
 
 const theme = store.get('theme', null);
@@ -360,12 +389,15 @@ const me = fetch('/api/me').then((r) => r.json()).then((d) => {
   ad = pickAd(d.ad);
   partners = d.ad;
   popular = d.popular || [];
-  if (d.ad && shown && location.pathname === '/') render(); // a late answer adds the card and leaves the games where they are
+  if (d.ad && shown && here() === '/') render(); // a late answer adds the card and leaves the games where they are
   return d.user;
 }).catch(() => null);
 try {
-  // Without the labels the page still lists every game, only without the filters.
-  [games, { kinds }] = await Promise.all([fetch('/catalog.json').then((r) => r.json()), fetch('/kinds.json').then((r) => r.json()).catch(() => ({ kinds: {} }))]);
+  // Without the labels the page still lists every game, only without the filters. The translation loads beside them.
+  const lists = Promise.all([fetch('/catalog.json').then((r) => r.json()), fetch('/kinds.json').then((r) => r.json()).catch(() => ({ kinds: {} })), words]);
+  await words;
+  shell();
+  [games, { kinds }] = await lists;
   // The order needs the most opened games. A slow answer is not waited for. A search or Back in that time has games to show.
   arrange();
   await Promise.race([me, new Promise((done) => setTimeout(done, 800))]);
@@ -373,11 +405,11 @@ try {
   render();
   shown = true;
 } catch {
-  view.replaceChildren(empty('Could not load the games', 'Reload the page to try again.'));
+  view.replaceChildren(empty(t('Could not load the games'), t('Reload the page to try again.')));
 }
 user = await me;
 adoptSaved();
 $('#switch').hidden = !user;
 $('#account').replaceChildren(...account());
-if (user && location.pathname === '/saved') render();
-if (new URLSearchParams(location.search).get('signin') === 'failed') toast('Sign-in did not work. Try again.');
+if (user && here() === '/saved') render();
+if (new URLSearchParams(location.search).get('signin') === 'failed') toast(t('Sign-in did not work. Try again.'));

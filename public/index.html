@@ -12,6 +12,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://games.flisk.si/">
+<link rel="alternate" hreflang="zh" href="https://games.flisk.si/zh/">
+<link rel="alternate" hreflang="fr" href="https://games.flisk.si/fr/">
+<link rel="alternate" hreflang="x-default" href="https://games.flisk.si/">
 <link rel="icon" href="/favicon.svg">
 <script defer data-domain="games.flisk.si" src="https://flisk.sh/a.js"></script>
 <script src="https://flisk.si/assets/bar.js" data-product="Games" data-icon="games" data-accent="#e11d48" data-siblings="Videos" data-text="Free browser games and playable pages, all on one page." defer></script>
@@ -22,23 +26,28 @@
 </head>
 <body>
 <header>
-  <button id="menu" class="icon" type="button" aria-label="Toggle sidebar">☰</button>
+  <button id="menu" class="icon" type="button" aria-label="Toggle sidebar" data-t-label="Toggle sidebar">☰</button>
   <a class="logo" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Games</a>
-  <input id="search" type="search" placeholder="Search" aria-label="Search games">
-  <a class="pill light" id="import" href="https://github.com/flisk-sh/awesome-browser-games#add-a-game" target="_blank" rel="noopener">＋ Add game</a>
+  <input id="search" type="search" placeholder="Search" aria-label="Search games" data-t-label="Search games">
+  <a class="pill light" id="import" href="https://github.com/flisk-sh/awesome-browser-games#add-a-game" target="_blank" rel="noopener" data-t="＋ Add game">＋ Add game</a>
   <div id="account"></div>
 </header>
 <aside>
-  <p>Personal</p>
-  <a href="/" data-nav>⌂ <span>Home</span></a>
-  <a href="/feed" data-nav>▶ <span>Feed</span></a>
-  <a href="/saved" data-nav>⚑ <span>Saved</span></a>
-  <a id="switch" href="/auth/start?switch=1" hidden>⇄ <span>Switch account</span></a>
-  <p>Community</p>
+  <p data-t="Personal">Personal</p>
+  <a href="/" data-nav>⌂ <span data-t="Home">Home</span></a>
+  <a href="/feed" data-nav>▶ <span data-t="Feed">Feed</span></a>
+  <a href="/saved" data-nav>⚑ <span data-t="Saved">Saved</span></a>
+  <a id="switch" href="/auth/start?switch=1" hidden>⇄ <span data-t="Switch account">Switch account</span></a>
+  <p data-t="Community">Community</p>
   <a href="https://github.com/flisk-sh/awesome-browser-games" target="_blank" rel="noopener">⌥ <span>GitHub</span></a>
-  <a href="/how" data-nav>? <span>How Games works</span></a>
-  <a href="https://flisk.si/privacy/">🔒 <span>Privacy</span></a>
-  <button id="theme" class="pill" type="button">Light / dark</button>
+  <a href="/how" data-nav>? <span data-t="How Games works">How Games works</span></a>
+  <a href="https://flisk.si/privacy/">🔒 <span data-t="Privacy">Privacy</span></a>
+  <button id="theme" class="pill" type="button" data-t="Light / dark">Light / dark</button>
+  <nav class="langs" aria-label="Language" data-t-label="Language">
+    <a href="/?lang=en" data-lang="en" hreflang="en" lang="en">English</a>
+    <a href="/zh/" data-lang="zh" hreflang="zh" lang="zh-Hans">中文</a>
+    <a href="/fr/" data-lang="fr" hreflang="fr" lang="fr">Français</a>
+  </nav>
 </aside>
 <main id="view" aria-live="polite"></main>
 <div id="toast" role="status"></div>

@@ -10,3 +10,11 @@
 /saved / 200
 /how / 200
 /play/* / 200
+/zh/feed /zh/ 200
+/zh/saved /zh/ 200
+/zh/how /zh/ 200
+/zh/play/* /zh/ 200
+/fr/feed /fr/ 200
+/fr/saved /fr/ 200
+/fr/how /fr/ 200
+/fr/play/* /fr/ 200

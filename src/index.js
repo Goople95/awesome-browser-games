@@ -45,7 +45,8 @@ export async function handle(req, env, deps = {}) {
     const who = state && url.searchParams.get('s') === state
       ? await verifyLoginToken(url.searchParams.get('flisk_token'), env.LOGIN_PUBLIC_KEY, origin, deps.now)
       : null;
-    if (!who) return redirect('/?signin=failed', [cookie(STATE, '', 0)]);
+    // A visitor on /zh/ or /fr/ stays there.
+    if (!who) return redirect(`${/^\/(zh|fr)\//.exec(safePath(next))?.[0] || '/'}?signin=failed`, [cookie(STATE, '', 0)]);
     const id = rand();
     await env.SESSIONS.put(id, JSON.stringify(who), { expirationTtl: SESSION_SECONDS });
     if (validSid) await env.SESSIONS.delete(sid); // nobody can reach the session before this one any more
