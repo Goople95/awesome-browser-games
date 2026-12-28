@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flisk Games · Jouez dans votre navigateur</title>
+<meta name="description" content="Des jeux et des pages jouables dans le navigateur, gratuits. Ajoutez le vôtre avec une pull request.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flisk Games · Jouez dans votre navigateur">
+<meta property="og:description" content="Des jeux et des pages jouables dans le navigateur, gratuits.">
+<meta property="og:image" content="https://games.flisk.si/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://games.flisk.si/">
+<link rel="alternate" hreflang="zh" href="https://games.flisk.si/zh/">
+<link rel="alternate" hreflang="fr" href="https://games.flisk.si/fr/">
+<link rel="alternate" hreflang="x-default" href="https://games.flisk.si/">
+<link rel="icon" href="/favicon.svg">
+<script defer data-domain="games.flisk.si" src="https://flisk.sh/a.js"></script>
+<script src="https://flisk.si/assets/bar.js" data-product="Games" data-icon="games" data-accent="#e11d48" data-siblings="Videos" data-text="Free browser games and playable pages, all on one page." defer></script>
+<script src="https://flisk.si/assets/footer.js" defer></script>
+<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" type="module"></script>
+</head>
+<body>
+<header>
+  <button id="menu" class="icon" type="button" aria-label="Afficher ou masquer le menu" data-t-label="Toggle sidebar">☰</button>
+  <a class="logo" href="/fr/"><img src="/favicon.svg" alt="" width="28" height="28">Games</a>
+  <input id="search" type="search" placeholder="Rechercher" aria-label="Rechercher des jeux" data-t-label="Search games">
+  <a class="pill light" id="import" href="https://github.com/flisk-sh/awesome-browser-games#add-a-game" target="_blank" rel="noopener" data-t="＋ Add game">＋ Ajouter un jeu</a>
+  <div id="account"></div>
+</header>
+<aside>
+  <p data-t="Personal">Personnel</p>
+  <a href="/fr/" data-nav>⌂ <span data-t="Home">Accueil</span></a>
+  <a href="/fr/feed" data-nav>▶ <span data-t="Feed">Fil</span></a>
+  <a href="/fr/saved" data-nav>⚑ <span data-t="Saved">Enregistrés</span></a>
+  <a id="switch" href="/auth/start?switch=1" hidden>⇄ <span data-t="Switch account">Changer de compte</span></a>
+  <p data-t="Community">Communauté</p>
+  <a href="https://github.com/flisk-sh/awesome-browser-games" target="_blank" rel="noopener">⌥ <span>GitHub</span></a>
+  <a href="/fr/how" data-nav>? <span data-t="How Games works">Comment marche Games</span></a>
+  <a href="https://flisk.si/privacy/">🔒 <span data-t="Privacy">Confidentialité</span></a>
+  <button id="theme" class="pill" type="button" data-t="Light / dark">Clair / sombre</button>
+  <nav class="langs" aria-label="Langue" data-t-label="Language">
+    <a href="/?lang=en" data-lang="en" hreflang="en" lang="en">English</a>
+    <a href="/zh/" data-lang="zh" hreflang="zh" lang="zh-Hans">中文</a>
+    <a href="/fr/" data-lang="fr" hreflang="fr" lang="fr">Français</a>
+  </nav>
+</aside>
+<main id="view" aria-live="polite"></main>
+<div id="toast" role="status"></div>
+<noscript><div class="empty"><h1>Flisk Games</h1><p>Des jeux et des pages jouables dans le navigateur, gratuits : puzzles, courses, promenades, musique et petits mondes. Choisissez-en un dans la liste et jouez sur cette page, sur téléphone ou sur ordinateur. Rien à installer, et aucun compte nécessaire.</p><p>La liste a besoin de JavaScript. Sans lui, vous pouvez lire <a href="/llms.txt">la liste en texte brut</a> (en anglais), ou voir <a href="https://github.com/flisk-sh/awesome-browser-games#add-a-game">comment ajouter votre jeu</a>.</p></div></noscript>
+</body>
+</html>

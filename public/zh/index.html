@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flisk Games · 在浏览器中畅玩</title>
+<meta name="description" content="免费在浏览器中玩的游戏和可互动网页。提交一个 pull request 即可添加你的游戏。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flisk Games · 在浏览器中畅玩">
+<meta property="og:description" content="免费在浏览器中玩的游戏和可互动网页。">
+<meta property="og:image" content="https://games.flisk.si/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://games.flisk.si/">
+<link rel="alternate" hreflang="zh" href="https://games.flisk.si/zh/">
+<link rel="alternate" hreflang="fr" href="https://games.flisk.si/fr/">
+<link rel="alternate" hreflang="x-default" href="https://games.flisk.si/">
+<link rel="icon" href="/favicon.svg">
+<script defer data-domain="games.flisk.si" src="https://flisk.sh/a.js"></script>
+<script src="https://flisk.si/assets/bar.js" data-product="Games" data-icon="games" data-accent="#e11d48" data-siblings="Videos" data-text="Free browser games and playable pages, all on one page." defer></script>
+<script src="https://flisk.si/assets/footer.js" defer></script>
+<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" type="module"></script>
+</head>
+<body>
+<header>
+  <button id="menu" class="icon" type="button" aria-label="显示或隐藏侧栏" data-t-label="Toggle sidebar">☰</button>
+  <a class="logo" href="/zh/"><img src="/favicon.svg" alt="" width="28" height="28">Games</a>
+  <input id="search" type="search" placeholder="搜索" aria-label="搜索游戏" data-t-label="Search games">
+  <a class="pill light" id="import" href="https://github.com/flisk-sh/awesome-browser-games#add-a-game" target="_blank" rel="noopener" data-t="＋ Add game">＋ 添加游戏</a>
+  <div id="account"></div>
+</header>
+<aside>
+  <p data-t="Personal">个人</p>
+  <a href="/zh/" data-nav>⌂ <span data-t="Home">首页</span></a>
+  <a href="/zh/feed" data-nav>▶ <span data-t="Feed">动态</span></a>
+  <a href="/zh/saved" data-nav>⚑ <span data-t="Saved">收藏</span></a>
+  <a id="switch" href="/auth/start?switch=1" hidden>⇄ <span data-t="Switch account">切换账号</span></a>
+  <p data-t="Community">社区</p>
+  <a href="https://github.com/flisk-sh/awesome-browser-games" target="_blank" rel="noopener">⌥ <span>GitHub</span></a>
+  <a href="/zh/how" data-nav>? <span data-t="How Games works">关于 Games</span></a>
+  <a href="https://flisk.si/privacy/">🔒 <span data-t="Privacy">隐私</span></a>
+  <button id="theme" class="pill" type="button" data-t="Light / dark">浅色 / 深色</button>
+  <nav class="langs" aria-label="语言" data-t-label="Language">
+    <a href="/?lang=en" data-lang="en" hreflang="en" lang="en">English</a>
+    <a href="/zh/" data-lang="zh" hreflang="zh" lang="zh-Hans">中文</a>
+    <a href="/fr/" data-lang="fr" hreflang="fr" lang="fr">Français</a>
+  </nav>
+</aside>
+<main id="view" aria-live="polite"></main>
+<div id="toast" role="status"></div>
+<noscript><div class="empty"><h1>Flisk Games</h1><p>免费在浏览器中玩的游戏和可互动网页：解谜、竞速、漫步、音乐和小世界。从列表里挑一个，就在本页游玩，手机和电脑都可以。无需安装，无需账号。</p><p>列表需要 JavaScript。不启用它时，可以阅读<a href="/llms.txt">纯文本列表</a>（英文），或查看<a href="https://github.com/flisk-sh/awesome-browser-games#add-a-game">如何添加你自己的游戏</a>。</p></div></noscript>
+</body>
+</html>

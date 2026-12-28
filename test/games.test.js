@@ -296,7 +296,7 @@ describe('the card from the ad exchange', () => {
 test('every game page by somebody else invites its author to the ad exchange', () => {
   const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
   expect(app).toContain("if (host(game.url).endsWith('.flisk.si')) return null;");
-  expect(app).toContain("href: 'https://ads.flisk.si/', target: '_blank', rel: 'noopener' }, 'Get your game shown'");
+  expect(app).toContain("href: 'https://ads.flisk.si/', target: '_blank', rel: 'noopener' }, t('Get your game shown')");
 });
 
 // A path with no file answers with the home page (single-page application), so these two need a real file (#61).
