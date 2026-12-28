@@ -1,5 +1,6 @@
 {
   "mode": "report",
+  "finished": { "what": "Opened a game to play it", "page": ["/play/*"] },
   "guards": {
     "secret-scan": "report",
     "pinned-actions": "report",
