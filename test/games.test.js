@@ -344,3 +344,26 @@ describe('up next (docs/adr/0002)', () => {
     expect(app).toMatch(/class: 'watch' \},\n\s+frame,\n\s+el\('div', \{ class: 'next' \}/);
   });
 });
+
+describe('addresses (public/_redirects, public/404.html)', () => {
+  const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+
+  test('every page of the app has a line, and a wrong address gets a 404 page with a way back', () => {
+    const html = read('public/index.html');
+    const redirects = read('public/_redirects');
+    for (const [, path] of html.matchAll(/<a href="(\/[a-z]+)" data-nav>/g)) expect(redirects).toContain(`\n${path} / 200\n`);
+    expect(redirects).toContain('\n/play/* / 200\n');
+    expect(read('wrangler.toml')).toContain('not_found_handling = "404-page"');
+    expect(read('public/404.html')).toContain('<a href="/">');
+  });
+
+  test('the page names Flisk, says what it is without JavaScript, and has a share image', () => {
+    const html = read('public/index.html');
+    expect(html).toMatch(/<title>[^<]*Flisk/);
+    const words = /<noscript>([\s\S]*)<\/noscript>/.exec(html)[1].replace(/<[^>]+>/g, ' ').trim().split(/\s+/);
+    expect(words.length).toBeGreaterThanOrEqual(50);
+    expect(html).toContain('<meta property="og:image" content="https://games.flisk.si/og.png">');
+    const png = readFileSync(new URL('../public/og.png', import.meta.url));
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  });
+});

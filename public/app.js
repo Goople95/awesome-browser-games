@@ -294,7 +294,7 @@ function render() {
   else if (path === '/how') content = how();
   else content = [empty('Page not found', 'That game is not in the catalog.')];
   view.replaceChildren(...content);
-  document.title = game ? `${game.title} · Games` : 'Games · Play in your browser';
+  document.title = game ? `${game.title} · Flisk Games` : 'Flisk Games · Play in your browser';
   document.querySelector('link[rel=canonical]')?.remove();
   const address = canonicalOf(path, game);
   if (address) document.head.append(el('link', { rel: 'canonical', href: address }));
