@@ -1,6 +1,7 @@
 import { AFTER, https, LEAST, pickAd, pickFor, topicsOfList } from '/ad.js';
 import { canonicalOf } from '/address.js';
 import { upNext } from '/next.js';
+import { homeOrder } from '/order.js';
 
 const $ = (sel) => document.querySelector(sel);
 const view = $('#view');
@@ -22,6 +23,14 @@ const store = {
 };
 
 let games = [];
+let popular = []; // ids of the most opened games
+let order = []; // the games as the home page shows them (docs/adr/0005)
+let arriving = false; // the next home page is a new arrangement, so its cards come in one after another
+let shown = false; // the first render is done
+function arrange() {
+  order = homeOrder(games, popular);
+  arriving = true;
+}
 let user = null;
 let category = 'All'; // a kind, 'New', or 'All'
 let part = ''; // a smaller kind inside it
@@ -112,19 +121,21 @@ function home() {
   const has = (list, of) => (name) => list.some((g) => of(g) === name);
   const chip = (name, pressed, onclick) => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(pressed), onclick: () => { onclick(); render(); } }, name);
   const row = (label, chips) => el('nav', { class: 'chips', 'aria-label': label }, ...chips);
-  let list = games.filter(matches);
+  let list = order.filter(matches);
   if (category === 'New') list = [...list].sort((a, b) => b.added.localeCompare(a.added));
   else if (category !== 'All') list = list.filter((g) => top(g) === category && (!part || g.kind === `${category}/${part}`));
   const models = [...new Set(list.map((g) => g.madeWith).filter(Boolean))];
   if (!models.includes(made)) made = '';
   if (made) list = list.filter((g) => g.madeWith === made);
   const inside = kinds[category] ? Object.entries(kinds[category].kinds).filter(([k]) => has(games, (g) => g.kind)(`${category}/${k}`)) : [];
-  const shown = grid(list, 'No games found', 'Try another search or category.');
+  const cards = grid(list, 'No games found', 'Try another search or category.');
+  if (arriving) cards.classList.add('arrive');
+  arriving = false;
   const plain = !made && !$('#search').value.trim(); // no card beside what somebody searched for
-  if (ad && category === 'All' && plain && list.length > AFTER) shown.children[AFTER].before(adCard(ad));
+  if (ad && category === 'All' && plain && list.length > AFTER) cards.children[AFTER].before(adCard(ad));
   // In the list of a kind only a partner who chose that kind, after 8 games or at the end of a shorter list.
   const fits = partners && kinds[category] && plain && list.length >= LEAST ? kindAd() : null;
-  if (fits) shown.insertBefore(adCard(fits), shown.children[AFTER] ?? null);
+  if (fits) cards.insertBefore(adCard(fits), cards.children[AFTER] ?? null);
   return [
     row('Kinds of games', [
       ...['All', 'New'].map((name) => chip(name, category === name, () => { category = name; part = ''; })),
@@ -132,7 +143,7 @@ function home() {
     ]),
     inside.length > 1 && row(`Kinds of ${kinds[category].label}`, inside.map(([k, name]) => chip(name, part === k, () => { part = part === k ? '' : k; }))),
     models.length > 0 && row('Made with', models.map((name) => chip(`Made with ${name}`, made === name, () => { made = made === name ? '' : name; }))),
-    shown,
+    cards,
   ];
 }
 
@@ -267,7 +278,7 @@ function play(game) {
 }
 
 function feed() {
-  return [el('div', { class: 'feed' }, ...games.filter(matches).map((g) => el('article', {},
+  return [el('div', { class: 'feed' }, ...order.filter(matches).map((g) => el('article', {},
     el('a', { href: `/play/${g.id}`, 'data-nav': '' }, thumb(g, { loading: 'lazy' }), el('h3', {}, g.title)),
     el('p', {}, g.description))))];
 }
@@ -276,6 +287,7 @@ function how() {
   return [el('div', { class: 'prose' },
     el('h1', {}, 'How Games works'),
     el('p', {}, 'Games is a list of browser games and playable pages. Each one is hosted by its own author.'),
+    el('p', {}, 'The games that people opened most come first. The others are in a new order each time.'),
     el('p', {}, 'The whole catalog is one file, catalog.json. To add a game, open a pull request that adds an entry to it.'),
     el('p', {}, 'Sign in with GitHub to keep a saved list under your name. Saved games stay in this browser.'),
     el('p', {}, 'One card in the list comes from another site or from Flisk, and says so. We show theirs and they show ours. Nobody pays, and we do not use what you play to choose it.'),
@@ -302,8 +314,10 @@ function render() {
   for (const a of document.querySelectorAll('aside a[data-nav]')) a.toggleAttribute('aria-current', a.getAttribute('href') === path);
 }
 
-function go(path) {
+function go(path, rearrange = path === '/') {
   history.pushState(null, '', path);
+  // Each visit to Home is a new arrangement. Back keeps the one that was left.
+  if (rearrange) arrange();
   render();
   scrollTo(0, 0);
 }
@@ -331,7 +345,7 @@ document.addEventListener('click', (e) => {
   go(a.getAttribute('href'));
 });
 addEventListener('popstate', render);
-$('#search').addEventListener('input', () => { if (location.pathname.startsWith('/play/') || location.pathname === '/how' || location.pathname === '/privacy') go('/'); else render(); });
+$('#search').addEventListener('input', () => { if (location.pathname.startsWith('/play/') || location.pathname === '/how' || location.pathname === '/privacy') go('/', false); else render(); });
 $('#menu').addEventListener('click', () => document.body.classList.toggle('menu'));
 
 const theme = store.get('theme', null);
@@ -345,13 +359,20 @@ $('#theme').addEventListener('click', () => {
 const me = fetch('/api/me').then((r) => r.json()).then((d) => {
   ad = pickAd(d.ad);
   partners = d.ad;
-  if (d.ad && games.length && location.pathname === '/') render();
+  popular = d.popular || [];
+  if (d.ad && shown && location.pathname === '/') render(); // a late answer adds the card and leaves the games where they are
   return d.user;
 }).catch(() => null);
 try {
   // Without the labels the page still lists every game, only without the filters.
   [games, { kinds }] = await Promise.all([fetch('/catalog.json').then((r) => r.json()), fetch('/kinds.json').then((r) => r.json()).catch(() => ({ kinds: {} }))]);
+  // The order needs the most opened games. A slow answer is not waited for. A search or Back in that time has games to show.
+  arrange();
+  await Promise.race([me, new Promise((done) => setTimeout(done, 800))]);
+  // Only the first places change now: what somebody may already see is not shuffled a second time.
+  order = homeOrder(order, popular, { random: () => 0.999999 });
   render();
+  shown = true;
 } catch {
   view.replaceChildren(empty('Could not load the games', 'Reload the page to try again.'));
 }
