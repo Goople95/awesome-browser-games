@@ -314,10 +314,10 @@ function render() {
   for (const a of document.querySelectorAll('aside a[data-nav]')) a.toggleAttribute('aria-current', a.getAttribute('href') === path);
 }
 
-function go(path) {
+function go(path, rearrange = path === '/') {
   history.pushState(null, '', path);
   // Each visit to Home is a new arrangement. Back keeps the one that was left.
-  if (path === '/') arrange();
+  if (rearrange) arrange();
   render();
   scrollTo(0, 0);
 }
@@ -345,7 +345,7 @@ document.addEventListener('click', (e) => {
   go(a.getAttribute('href'));
 });
 addEventListener('popstate', render);
-$('#search').addEventListener('input', () => { if (location.pathname.startsWith('/play/') || location.pathname === '/how' || location.pathname === '/privacy') go('/'); else render(); });
+$('#search').addEventListener('input', () => { if (location.pathname.startsWith('/play/') || location.pathname === '/how' || location.pathname === '/privacy') go('/', false); else render(); });
 $('#menu').addEventListener('click', () => document.body.classList.toggle('menu'));
 
 const theme = store.get('theme', null);
@@ -366,7 +366,8 @@ const me = fetch('/api/me').then((r) => r.json()).then((d) => {
 try {
   // Without the labels the page still lists every game, only without the filters.
   [games, { kinds }] = await Promise.all([fetch('/catalog.json').then((r) => r.json()), fetch('/kinds.json').then((r) => r.json()).catch(() => ({ kinds: {} }))]);
-  // The order needs the most opened games. A slow answer is not waited for.
+  // The order needs the most opened games. A slow answer is not waited for. A search or Back in that time has games to show.
+  arrange();
   await Promise.race([me, new Promise((done) => setTimeout(done, 800))]);
   arrange();
   render();
