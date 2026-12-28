@@ -355,6 +355,7 @@
     "title": "Black Rain: Requiem",
     "author": "@TokenGremlin",
     "url": "https://blackrain-last-district-7gz.tokengremlin.chatgpt.site/",
+    "thumb": "/thumbs/blackrain-last-district-7gz-tokengremlin-chatgpt-site.jpg",
     "category": "Action",
     "kind": "action/shooter",
     "about": [
@@ -463,6 +464,7 @@
     "title": "Sudestada, Buenos Aires",
     "author": "@maxifirtman",
     "url": "https://sudestada.firt.chatgpt.site/",
+    "thumb": "/thumbs/sudestada-firt-chatgpt-site.jpg",
     "category": "Action",
     "kind": "action/shooter",
     "about": [
@@ -497,6 +499,7 @@
     "title": "Sunflower Drive",
     "author": "@looper_in_time",
     "url": "https://sepehr071.github.io/sunflower-drive",
+    "thumb": "/thumbs/sepehr071-github-io-sunflower-drive.jpg",
     "category": "Driving and flying",
     "kind": "driving/road-trip",
     "about": [
@@ -514,6 +517,7 @@
     "title": "Heisei Game Castle",
     "author": "@jigyodebug",
     "url": "https://heisei-game-castle.pages.dev/",
+    "thumb": "/thumbs/heisei-game-castle-pages-dev.jpg",
     "category": "Arcade",
     "kind": "arcade/collection",
     "madeWith": "GPT-6.3 Astra",
@@ -527,6 +531,7 @@
     "title": "Astra Boy: Sky Circuit",
     "author": "@fal",
     "url": "https://astraboy-sky-circuit.vercel.app/",
+    "thumb": "/thumbs/astraboy-sky-circuit-vercel-app.jpg",
     "category": "Driving and flying",
     "kind": "driving/flying",
     "about": [
@@ -543,6 +548,7 @@
     "title": "Konbini, a seaside shop",
     "author": "@ann_nnng",
     "url": "https://www.bubbbly.com/games/konbini.html",
+    "thumb": "/thumbs/bubbbly-com-games-konbini-html.jpg",
     "category": "Explore",
     "kind": "explore/walk",
     "about": [
@@ -560,6 +566,7 @@
     "title": "Six 3D worlds",
     "author": "@midori_tatsuta",
     "url": "https://astra63-3d-worlds.midori-tatsuta.workers.dev/",
+    "thumb": "/thumbs/astra63-3d-worlds-midori-tatsuta-workers-dev.jpg",
     "category": "Not a game",
     "kind": "other/scene",
     "about": [
@@ -594,6 +601,7 @@
     "title": "Hard Dock: Endurance",
     "author": "@looper_in_time",
     "url": "https://sepehr071.github.io/interstellar-tars/",
+    "thumb": "/thumbs/sepehr071-github-io-interstellar-tars.jpg",
     "category": "Driving and flying",
     "kind": "driving/docking",
     "about": [
@@ -610,6 +618,7 @@
     "title": "Cardverse, an interactive 3D short film",
     "author": "@lengs4189",
     "url": "https://card-fi.com/cardverse/",
+    "thumb": "/thumbs/card-fi-com-cardverse.jpg",
     "category": "Not a game",
     "kind": "other/scene",
     "about": [
@@ -626,6 +635,7 @@
     "title": "Vesperborn: The Sunken Choir",
     "author": "@Av1dlive",
     "url": "https://vesperborn.vercel.app/",
+    "thumb": "/thumbs/vesperborn-vercel-app.jpg",
     "category": "Action",
     "kind": "action/adventure",
     "about": [
@@ -677,6 +687,7 @@
     "title": "Alpenrush, St. Gallen",
     "author": "@agoeldi",
     "url": "https://agoeldi.com/alpenrush",
+    "thumb": "/thumbs/agoeldi-com-alpenrush.jpg",
     "category": "Explore",
     "kind": "explore/open-world",
     "about": [
@@ -714,6 +725,7 @@
     "title": "Sunbreak Skate",
     "author": "@meow2149",
     "url": "https://sunbreak-skate-bay.toastydish.chatgpt.site/",
+    "thumb": "/thumbs/sunbreak-skate-bay-toastydish-chatgpt-site.jpg",
     "category": "Sport",
     "kind": "sport/skateboarding",
     "about": [
@@ -744,6 +756,7 @@
     "title": "Iron Harbor City",
     "author": "@BeyondTheBoxCN",
     "url": "https://iron-harbor-city.notf0208.chatgpt.site/",
+    "thumb": "/thumbs/iron-harbor-city-notf0208-chatgpt-site.jpg",
     "category": "Action",
     "kind": "action/destruction",
     "about": [
@@ -775,6 +788,7 @@
     "title": "Next Bounty",
     "author": "@creative_wotaku",
     "url": "https://next-bounty.crewota.com/",
+    "thumb": "/thumbs/next-bounty-crewota-com.jpg",
     "category": "Cards",
     "kind": "cards/duel",
     "madeWith": "GPT-6.3 Astra",
@@ -823,6 +837,7 @@
     "title": "Covelet, a tide cottage",
     "author": "@cats_juice",
     "url": "https://covelet.oooo.so/",
+    "thumb": "/thumbs/covelet-oooo-so.jpg",
     "category": "Simulation",
     "kind": "simulation/building",
     "about": [
@@ -839,6 +854,7 @@
     "title": "Mossmere",
     "author": "@MMaxFan",
     "url": "https://mossmere.netlify.app/",
+    "thumb": "/thumbs/mossmere-netlify-app.jpg",
     "category": "Simulation",
     "kind": "simulation/village",
     "about": [
@@ -927,6 +943,7 @@
     "title": "Standing Rain, a first-person shooter made in 48 minutes",
     "author": "@RezAIT00",
     "url": "https://rezait00.github.io/agent-demos/prompts/standing-rain/generations/opus-5.6-claude-code-team/standing-rain.html",
+    "thumb": "/thumbs/rezait00-github-io-agent-demos-prompts-standing-rain-generations-opus-5-6-claude.jpg",
     "category": "Action",
     "kind": "action/shooter",
     "about": [
@@ -976,6 +993,7 @@
     "title": "Afterlight, a first-person shooter in the browser",
     "author": "@agreeahmed",
     "url": "https://games.flowglad.com/claude/fps/",
+    "thumb": "/thumbs/games-flowglad-com-claude-fps.jpg",
     "category": "Action",
     "kind": "action/shooter",
     "madeWith": "Claude Opus 5.6",
@@ -989,6 +1007,7 @@
     "title": "Eyewall, a drive to outrun a tornado",
     "author": "@Logesh236",
     "url": "https://eyewall-sage.vercel.app/",
+    "thumb": "/thumbs/eyewall-sage-vercel-app.jpg",
     "category": "Driving and flying",
     "kind": "driving/escape",
     "about": [
@@ -1006,6 +1025,7 @@
     "title": "Sunset Clash, a fighting game at a shrine",
     "author": "@czarr122123",
     "url": "https://sunset-clash.vercel.app/",
+    "thumb": "/thumbs/sunset-clash-vercel-app.jpg",
     "category": "Action",
     "kind": "action/fighting",
     "play": [
@@ -1022,6 +1042,7 @@
     "title": "Beast, a giant monster that wrecks a city",
     "author": "@oba_agba",
     "url": "https://bashirk.github.io/beast/",
+    "thumb": "/thumbs/bashirk-github-io-beast.jpg",
     "category": "Action",
     "kind": "action/destruction",
     "about": [
@@ -1039,6 +1060,7 @@
     "title": "Chrono Siege, a tower battle across nine eras",
     "author": "@GalZakay",
     "url": "https://t-war.co.il/CS",
+    "thumb": "/thumbs/t-war-co-il-cs.jpg",
     "category": "Strategy",
     "kind": "strategy/base-battle",
     "about": [
@@ -1089,6 +1111,7 @@
     "title": "Maze Munch 3D, a maze chase game",
     "author": "@TheGameSlop",
     "url": "https://gameslop.live/lab/retro-3d/claude-opus-5-6-maze-1/",
+    "thumb": "/thumbs/gameslop-live-lab-retro-3d-claude-opus-5-6-maze-1.jpg",
     "category": "Arcade",
     "kind": "arcade/maze",
     "about": [
