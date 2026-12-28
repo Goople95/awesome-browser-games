@@ -65,7 +65,7 @@ export async function handle(req, env, deps = {}) {
   }
 
   if (url.pathname === '/api/me') {
-    // Every page asks this once, so the card for the list and the most opened games (docs/adr/0003) come with it.
+    // Every page asks this once, so the card for the list and the most opened games (docs/adr/0005) come with it.
     const [user, ad, popular] = await Promise.all([validSid ? env.SESSIONS.get(sid, 'json') : null, placeAnswer(deps), popularAnswer(deps)]);
     return json({ user: user ? { login: user.login, id: user.id } : null, ad, popular });
   }

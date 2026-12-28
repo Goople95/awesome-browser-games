@@ -41,7 +41,7 @@ main { margin-left:240px; min-height:calc(100vh - 68px) }
 .ad { position:relative }
 .ad h3 a::after { content:""; position:absolute; inset:0 } /* the whole card is the link; Report lies above it */
 .ad .report { position:relative; z-index:1; text-decoration:underline }
-/* A new arrangement comes in row by row (docs/adr/0003). */
+/* A new arrangement comes in row by row (docs/adr/0005). */
 @media (prefers-reduced-motion:no-preference) {
   .grid.arrive > * { animation:arrive .45s ease-out backwards }
   .grid.arrive > :nth-child(n+5) { animation-delay:.08s }

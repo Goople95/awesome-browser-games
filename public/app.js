@@ -43,7 +43,7 @@ const store = {
 
 let games = [];
 let popular = []; // ids of the most opened games
-let order = []; // the games as the home page shows them (docs/adr/0003)
+let order = []; // the games as the home page shows them (docs/adr/0005)
 let arriving = false; // the next home page is a new arrangement, so its cards come in one after another
 let shown = false; // the first render is done
 function arrange() {
@@ -401,7 +401,8 @@ try {
   // The order needs the most opened games. A slow answer is not waited for. A search or Back in that time has games to show.
   arrange();
   await Promise.race([me, new Promise((done) => setTimeout(done, 800))]);
-  arrange();
+  // Only the first places change now: what somebody may already see is not shuffled a second time.
+  order = homeOrder(order, popular, { random: () => 0.999999 });
   render();
   shown = true;
 } catch {
