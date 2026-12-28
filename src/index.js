@@ -4,6 +4,7 @@
 import { placeAnswer } from './ads.js';
 import { catalogAnswer } from './gate.js';
 import { verifyLoginToken } from './login-token.js';
+import { popularAnswer } from './popular.js';
 
 const SESSION = '__Host-games_session';
 const STATE = '__Host-games_state';
@@ -63,9 +64,9 @@ export async function handle(req, env, deps = {}) {
   }
 
   if (url.pathname === '/api/me') {
-    // Every page asks this once, so the card for the list comes with it.
-    const [user, ad] = await Promise.all([validSid ? env.SESSIONS.get(sid, 'json') : null, placeAnswer(deps)]);
-    return json({ user: user ? { login: user.login, id: user.id } : null, ad });
+    // Every page asks this once, so the card for the list and the most opened games (docs/adr/0003) come with it.
+    const [user, ad, popular] = await Promise.all([validSid ? env.SESSIONS.get(sid, 'json') : null, placeAnswer(deps), popularAnswer(deps)]);
+    return json({ user: user ? { login: user.login, id: user.id } : null, ad, popular });
   }
 
   if (url.pathname === '/catalog.json') return catalogAnswer(req, env, deps);
