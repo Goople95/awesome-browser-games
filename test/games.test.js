@@ -4,6 +4,8 @@ import { handle, safePath } from '../src/index.js';
 import { pickAd, pickFor, topicsOfList } from '../public/ad.js';
 import { canonicalOf } from '../public/address.js';
 import { NEXT, upNext } from '../public/next.js';
+import { homeOrder, SEED, TOP } from '../public/order.js';
+import { popularAnswer } from '../src/popular.js';
 import { placeAnswer } from '../src/ads.js';
 
 const catalog = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url)));
@@ -247,7 +249,7 @@ describe('the card from the ad exchange', () => {
   test('a hundred visits ask the exchange once, and a new partner shows by itself within the hour', async () => {
     const cache = location();
     let cards = [], asked = 0;
-    const fetch = async (url, init) => { asked++; expect(init.signal).toBeInstanceOf(AbortSignal); return Response.json({ place: 'games-list', cards, own }); };
+    const fetch = async (url, init) => { if (url.includes('//ads.')) asked++; expect(init.signal).toBeInstanceOf(AbortSignal); return Response.json({ place: 'games-list', cards, own }); };
     const visit = async () => (await handle(new Request('https://games.flisk.si/api/me'), env, { fetch, cache })).json();
     for (let i = 0; i < 100; i++) expect(pickAd((await visit()).ad).id).toBe('own');
     expect(asked).toBe(1);
@@ -259,9 +261,9 @@ describe('the card from the ad exchange', () => {
   test('a broken answer is not asked for again for ten minutes, and sign-in works without the exchange', async () => {
     const cache = location();
     let asked = 0;
-    const fetch = async () => { asked++; throw new Error('down'); };
+    const fetch = async (url) => { if (url.includes('//ads.')) asked++; throw new Error('down'); };
     const visit = async () => (await handle(new Request('https://games.flisk.si/api/me'), env, { fetch, cache })).json();
-    expect(await visit()).toEqual({ user: null, ad: null });
+    expect(await visit()).toEqual({ user: null, ad: null, popular: [] });
     await visit();
     expect(asked).toBe(1);
   });
@@ -365,5 +367,36 @@ describe('addresses (public/_redirects, public/404.html)', () => {
     expect(html).toContain('<meta property="og:image" content="https://games.flisk.si/og.png">');
     const png = readFileSync(new URL('../public/og.png', import.meta.url));
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  });
+});
+
+describe('the order of the home page (docs/adr/0003)', () => {
+  const games = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((id) => ({ id }));
+  const seed = { date: '2026-12-28', ids: ['g', 'f', 'e', 'd'] };
+  const now = Date.parse('2026-12-29');
+  const ids = (popular, more) => homeOrder(games, popular, { seed, now, ...more }).map((g) => g.id);
+
+  test('the most opened come first, then the start list, and every game is there once', () => {
+    const got = ids(['c', 'gone', 'f']);
+    expect(got.slice(0, TOP)).toEqual(['c', 'f', 'g', 'e']);
+    expect([...got].sort()).toEqual(games.map((g) => g.id));
+  });
+
+  test('the others change from one visit to the next', () => {
+    expect(ids(['a'], { random: () => 0 })).not.toEqual(ids(['a'], { random: () => 0.999 }));
+  });
+
+  test('an old start list no longer counts', () => {
+    expect(ids([], { now: Date.parse('2027-03-01'), random: () => 0.999 })).toEqual(games.map((g) => g.id));
+  });
+
+  test('every id of the start list is a game in the catalog', () => {
+    for (const id of SEED.ids) expect(catalog.some((g) => g.id === id)).toBe(true);
+  });
+
+  test('the Worker asks Analytics for ids of games only, most opened first', async () => {
+    const fetch = async () => Response.json({ items: [{ site: 'games.flisk.si', kind: 'play', id: 'b', people: 6 }, { site: 'ranker.flisk.si', kind: 'product', id: 'x', people: 90 }, { site: 'games.flisk.si', kind: 'play', id: 'a', people: 9 }] });
+    expect(await popularAnswer({ fetch, cache: undefined })).toEqual(['a', 'b']);
+    expect(await popularAnswer({ fetch: async () => { throw new Error('down'); }, cache: undefined })).toEqual([]);
   });
 });
