@@ -1,4 +1,4 @@
-// The order of the home page (docs/adr/0003): the most opened games first, all others shuffled.
+// The order of the home page (docs/adr/0005): the most opened games first, all others shuffled.
 export const TOP = 4;
 
 // What led in Flisk Analytics in the 30 days to the date, most visitors first. It fills the first places while the public list has

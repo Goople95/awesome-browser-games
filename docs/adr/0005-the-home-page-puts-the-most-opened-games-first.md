@@ -1,4 +1,4 @@
-# 0003. The home page puts the most opened games first and shuffles the rest
+# 0005. The home page puts the most opened games first and shuffles the rest
 
 Status: Accepted (2026-12-28)
 

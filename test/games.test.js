@@ -370,7 +370,7 @@ describe('addresses (public/_redirects, public/404.html)', () => {
   });
 });
 
-describe('the order of the home page (docs/adr/0003)', () => {
+describe('the order of the home page (docs/adr/0005)', () => {
   const games = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((id) => ({ id }));
   const seed = { date: '2026-12-28', ids: ['g', 'f', 'e', 'd'] };
   const now = Date.parse('2026-12-29');
