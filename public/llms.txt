@@ -12,5 +12,5 @@
 ## Links
 
 - [Home](https://games.flisk.si/)
-- [Add a game](https://github.com/flisk-sh/games#add-a-game): a pull request with one entry in the list.
+- [Add a game](https://github.com/flisk-sh/awesome-browser-games#add-a-game): a pull request with one entry in the list.
 - [Privacy](https://games.flisk.si/privacy)
