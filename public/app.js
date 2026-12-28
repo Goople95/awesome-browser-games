@@ -260,7 +260,7 @@ function play(game) {
         game.post && el('a', { class: 'pill', href: game.post, target: '_blank', rel: 'noopener', title: 'The author\'s post on X' }, icon('post'), 'Author'),
         el('button', { type: 'button', class: 'pill', onclick: () => share(game) }, icon('share'), 'Share'),
         save,
-        el('a', { class: 'pill', href: `https://github.com/flisk-sh/games/issues/new?template=report-game.yml&title=${encodeURIComponent(`Report: ${game.id}`)}&game=${encodeURIComponent(`${location.origin}/play/${game.id}`)}`, target: '_blank', rel: 'noopener', title: 'Tell us this game is illegal, copied, shows personal data or is not safe for children' }, 'Report this game')),
+        el('a', { class: 'pill', href: `https://github.com/flisk-sh/awesome-browser-games/issues/new?template=report-game.yml&title=${encodeURIComponent(`Report: ${game.id}`)}&game=${encodeURIComponent(`${location.origin}/play/${game.id}`)}`, target: '_blank', rel: 'noopener', title: 'Tell us this game is illegal, copied, shows personal data or is not safe for children' }, 'Report this game')),
       el('p', { class: 'about' }, game.description),
       game.post && el('p', { class: 'credit' }, `Made and hosted by ${game.author}. Listed from their post, not made by Flisk.`),
       invitation(game)))];
@@ -280,7 +280,7 @@ function how() {
     el('p', {}, 'Sign in with GitHub to keep a saved list under your name. Saved games stay in this browser.'),
     el('p', {}, 'One card in the list comes from another site or from Flisk, and says so. We show theirs and they show ours. Nobody pays, and we do not use what you play to choose it.'),
     el('a', { class: 'pill', href: 'https://ads.flisk.si/', target: '_blank', rel: 'noopener' }, 'Get your site shown'),
-    el('a', { class: 'pill light', href: 'https://github.com/flisk-sh/games#add-a-game', target: '_blank', rel: 'noopener' }, '＋ Add a game'))];
+    el('a', { class: 'pill light', href: 'https://github.com/flisk-sh/awesome-browser-games#add-a-game', target: '_blank', rel: 'noopener' }, '＋ Add a game'))];
 }
 
 function render() {
