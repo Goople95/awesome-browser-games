@@ -359,7 +359,7 @@ function account() {
     el('img', { class: 'avatar', src: `https://github.com/${user.login}.png?size=64`, alt: '' }),
     el('span', { class: 'login' }, user.login),
     el('button', { type: 'button', class: 'pill', onclick: async () => {
-      const res = await fetch('/auth/out', { method: 'POST', headers: { 'x-flisk-account': String(user.id) } });
+      const res = await fetch('/auth/signout', { method: 'POST', headers: { 'x-flisk-account': String(user.id) } });
       if (res.status === 409) return location.reload(); // another account since a switch in another tab: show that one
       user = null; $('#switch').hidden = true; $('#account').replaceChildren(...account()); render();
     } }, t('Sign out')),

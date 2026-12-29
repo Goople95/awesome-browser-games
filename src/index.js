@@ -53,7 +53,7 @@ export async function handle(req, env, deps = {}) {
     return redirect(safePath(next), [cookie(SESSION, id, SESSION_SECONDS), cookie(STATE, '', 0)]);
   }
 
-  if (url.pathname === '/auth/out') {
+  if (url.pathname === '/auth/signout' || url.pathname === '/auth/out') { // /auth/out is the old address
     if (req.method !== 'POST' || req.headers.get('origin') !== origin) return json({ error: 'not allowed' }, 403);
     // A page that was opened as one account does not sign out another that was switched to later (flisk-sh/connectors ADR 0133, rule 3).
     const as = req.headers.get('x-flisk-account'), now = as && validSid ? await env.SESSIONS.get(sid, 'json') : null;
