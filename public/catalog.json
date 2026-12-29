@@ -1222,5 +1222,17 @@
     "description": "Swap tiles to rebuild a picture as fast as you can. Matching neighbours join and move together. The daily puzzle is free without an account. Replaying other puzzles can cost gems.",
     "added": "2026-12-26",
     "embed": false
+  },
+  {
+    "id": "rungaroo",
+    "title": "Rungaroo",
+    "author": "Loehr Impact Ventures LLC",
+    "url": "https://www.rungaroo.com/?utm_source=flisk_awesome_browser_games&utm_medium=directory&utm_campaign=rg_b3_1229&utm_content=submission",
+    "kind": "puzzle/word",
+    "category": "Puzzle",
+    "description": "Free daily word ladder: change one letter at a time to get from the start word to the target, and every step must be a real word. A four-letter and a five-letter ladder each day.",
+    "play": ["daily"],
+    "added": "2026-12-29",
+    "embed": false
   }
 ]
