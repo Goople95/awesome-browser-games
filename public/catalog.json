@@ -1222,5 +1222,21 @@
     "description": "Swap tiles to rebuild a picture as fast as you can. Matching neighbours join and move together. The daily puzzle is free without an account. Replaying other puzzles can cost gems.",
     "added": "2026-12-26",
     "embed": false
+  },
+  {
+    "id": "wordjump",
+    "title": "WordJump",
+    "author": "Ryan Cole",
+    "url": "https://wordjump.fun/",
+    "thumb": "https://wordjump.fun/og/classic.png",
+    "category": "Puzzle",
+    "kind": "puzzle/word",
+    "play": [
+      "daily"
+    ],
+    "description": "A free daily word ladder game: change one letter at a time to climb from the start word to the target word, with every step a real word. Has a daily puzzle, unlimited practice, a word ladder solver and printable worksheets. No account needed.",
+    "added": "2026-12-30",
+    "embed": false,
+    "post": "https://x.com/mon_YST/status/2134253779814142026"
   }
 ]
