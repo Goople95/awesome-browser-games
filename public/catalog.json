@@ -1222,5 +1222,22 @@
     "description": "Swap tiles to rebuild a picture as fast as you can. Matching neighbours join and move together. The daily puzzle is free without an account. Replaying other puzzles can cost gems.",
     "added": "2026-12-26",
     "embed": false
+  },
+  {
+    "id": "just-the-wind",
+    "title": "Just the Wind",
+    "author": "Landon Hopkins",
+    "url": "https://run.world/newlandolrian/just-the-wind",
+    "thumb": "https://justthewindgame.com/art/og.jpg",
+    "category": "Idle",
+    "kind": "idle/clicker",
+    "about": [
+      "winter",
+      "money",
+      "machines"
+    ],
+    "description": "You are a small thief living under the snow of a fancy ski resort. Take burgers, skis and grand pianos through the floor and turn them into a secret base full of machines, while everybody says it was just the wind. Free, no ads, no account needed.",
+    "added": "2026-12-29",
+    "embed": false
   }
 ]
