@@ -1222,5 +1222,20 @@
     "description": "Swap tiles to rebuild a picture as fast as you can. Matching neighbours join and move together. The daily puzzle is free without an account. Replaying other puzzles can cost gems.",
     "added": "2026-12-26",
     "embed": false
+  },
+  {
+    "id": "jolly-taps",
+    "title": "Jolly Taps",
+    "author": "Jolly Taps",
+    "url": "https://jollytaps.com/",
+    "thumb": "https://jollytaps.com/share.png",
+    "category": "Arcade",
+    "kind": "arcade/collection",
+    "play": [
+      "daily"
+    ],
+    "description": "Small games for phone or computer: arcade, puzzle, tower defense and quizzes, with leaderboards and a new three-game challenge every day. No sign-up.",
+    "added": "2026-12-29",
+    "embed": false
   }
 ]
