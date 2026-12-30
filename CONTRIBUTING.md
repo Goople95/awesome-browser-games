@@ -33,11 +33,34 @@ Open a pull request that adds one entry at the end of [`public/catalog.json`](pu
 | `embed` | `true` to play inside Games. Use `false` if your site blocks framing (`x-frame-options` or CSP `frame-ancestors`); to allow it, add `https://games.flisk.si` to `frame-ancestors`. |
 | `post` | Optional. The `https://x.com/<user>/status/<id>` post where the author shared the game. The page then links it and says the game is the author's, not Flisk's. |
 
+## What we accept
+
+All of these are true:
+
+1. **It is a game you can play now**, in the browser. Not a waiting list, a download or a shop page.
+2. **It is free to play without an account.** Signing in or paying may add more, if the free part is a game on its own.
+3. **It is finished enough to enjoy.** A round can be played from start to end, the controls work, and it does not break on the way. A preview or a half-translated build waits until it is done.
+4. **The right to publish it is yours.** You made it and may use its art, music, characters and names, or you say who made it and their license or permission lets you.
+5. **The entry is honest.** It describes what the game does today, and it is one entry for one game. A site of small games counts as one entry when the games are its own.
+6. **It is safe.** It does not collect personal data without saying so.
+
+## What we say no to
+
+- **Copies:** ports, rips or clones that use another game's art, sound, levels or characters without permission.
+- **Pages made to collect clicks:** lists or frames of other people's games, or a site named after a popular game to catch its searches.
+- **Thin games:** a template with new pictures, or nothing to do after a few seconds.
+- **Harm:** gambling for money, pornography, hate, malware, crypto mining.
+- **Obstacles:** ads that block play, or a demand to install something or allow notifications first.
+
+## What happens to your pull request
+
+A person opens the game and plays it before it is added. Then one of three things happens:
+
+- **Merged.** The game is on [games.flisk.si](https://games.flisk.si) a few minutes later.
+- **A question.** We say what is missing. Answer or fix it within 14 days, or we close the pull request. You can open it again.
+- **Closed**, with the reason.
+
 ## Before you open it
 
-- The game loads without an account and works on the address you give.
-- It is yours, or you say who made it and do not present it as your own.
-- It has no illegal content and does not collect personal data without saying so.
+- The game loads on the address you give.
 - `bun test` passes, if you have [Bun](https://bun.sh). The pull request runs it too.
-
-A person looks at each game before it is added.
