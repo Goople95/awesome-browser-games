@@ -115,7 +115,6 @@ export const games = {
   'sunset-clash-vercel-app': '五名斗士、街机模式和同一键盘双人对战。作者称 Opus 5.6 大约一个提示词做成。',
   'bashirk-github-io-beast': '操控巨兽摧毁城市。作者称整个游戏是一个 48 KB 的 HTML 文件，没有引擎和素材。',
   't-war-co-il-cs': '训练单位、建造炮塔、跨时代进阶，摧毁敌方基地。作者称游戏设计归功于 Opus 5.6。',
-  'curse-machhapuchre-bbibek-xyz': '父亲只有日记回来了，沿着他的足迹攀登那座无人攀登的山。作者为测试 Opus 5.6 而做。',
   'cxkki-github-io-looptown': '带蛛丝摆荡和通往五个世界的传送枪的开放世界游戏。作者称由 Opus 5.6 统筹，Sonnet 5.6 编写大部分代码。',
   'gameslop-live-lab-retro-3d-claude-opus-5-6-maze-1': '在花园迷宫里吃掉所有种子，同时躲开四个追兵。作者在模型评测中用 Opus 5.6 制作。',
   'opengame-io-g-k6j2ff7gex': '化身托起太阳的椋鸟群。作者称 Opus 5.6 用一个提示词纯代码生成。',

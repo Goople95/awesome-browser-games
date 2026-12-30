@@ -15,7 +15,7 @@
   },
   "about": {
     "animals": "Animals", "buildings": "Buildings", "cars": "Cars", "city": "Cities", "computers": "Computers", "food": "Food", "history": "History", "machines": "Machines",
-    "magic": "Magic", "money": "Money", "monsters": "Monsters", "mountains": "Mountains", "nature": "Nature", "sea": "Sea", "sky": "Sky", "space": "Space", "weather": "Weather", "winter": "Winter"
+    "magic": "Magic", "money": "Money", "monsters": "Monsters", "nature": "Nature", "sea": "Sea", "sky": "Sky", "space": "Space", "weather": "Weather", "winter": "Winter"
   },
   "play": { "adult": "18 and over", "body": "Play with your body", "daily": "A new one every day", "friends": "With friends" }
 }

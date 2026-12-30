@@ -115,7 +115,6 @@ export const games = {
   'sunset-clash-vercel-app': 'Cinq combattants, un mode arcade et deux joueurs sur un clavier. L’auteur dit qu’Opus 5.6 l’a fait à partir d’environ une consigne.',
   'bashirk-github-io-beast': 'Incarnez une bête géante et ravagez une ville, dans un fichier HTML de 48 Ko sans moteur ni ressources, selon l’auteur.',
   't-war-co-il-cs': 'Formez des unités, bâtissez des tourelles et avancez d’âge en âge pour détruire la base ennemie. L’auteur attribue la conception à Opus 5.6.',
-  'curse-machhapuchre-bbibek-xyz': 'Suivez votre père sur la montagne que personne ne gravit, après que seul son journal est revenu. L’auteur l’a fait pour tester Opus 5.6.',
   'cxkki-github-io-looptown': 'Un monde ouvert avec balancement à la corde et un pistolet à portails vers cinq mondes. Opus 5.6 a dirigé et Sonnet 5.6 a écrit la plupart du code, dit l’auteur.',
   'gameslop-live-lab-retro-3d-claude-opus-5-6-maze-1': 'Mangez toutes les graines d’un labyrinthe de jardin pendant que quatre chasseurs vous traquent. Créé avec Opus 5.6 dans un banc d’essai de l’auteur.',
   'opengame-io-g-k6j2ff7gex': 'Vous êtes une nuée d’étourneaux qui soutient le soleil. L’auteur dit qu’Opus 5.6 l’a fait à partir d’une consigne, en code uniquement.',
