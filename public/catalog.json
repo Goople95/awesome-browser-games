@@ -1274,5 +1274,21 @@
     "description": "Race a hoverbike through desert ruins, where riding close to the stone makes you faster. Ride alone, in a career, or online with up to eight riders through an invite link. Keyboard, gamepad, or your thumbs on a phone held sideways.",
     "added": "2026-12-29",
     "embed": true
+  },
+  {
+    "id": "wordjump",
+    "title": "WordJump",
+    "author": "Ryan Cole",
+    "url": "https://wordjump.fun/",
+    "thumb": "https://wordjump.fun/og/classic.png",
+    "category": "Puzzle",
+    "kind": "puzzle/word",
+    "play": [
+      "daily"
+    ],
+    "description": "A free daily word ladder game: change one letter at a time to climb from the start word to the target word, with every step a real word. Has a daily puzzle, unlimited practice, a word ladder solver and printable worksheets. No account needed.",
+    "added": "2026-12-30",
+    "embed": false,
+    "post": "https://x.com/mon_YST/status/2134253779814142026"
   }
 ]
