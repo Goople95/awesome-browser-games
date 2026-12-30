@@ -91,7 +91,6 @@ Found a game you like? Star the list so you can find it again, and so more autho
 - [The Wandering House](https://games.flisk.si/play/patch-gg-blendi-the-wandering-house) - A 36-second game inspired by Howl's Moving Castle; the author says it came from one shot and was faster and cheaper than with Fable 5.2. Demo linked. By @BlendiByl.
 - [Slopwater](https://games.flisk.si/play/games-tslop-org-slopwater) - A 3D game about exploring under the sea, made as a step up from the author's earlier “Fishslop” model test. It is live in the browser. By @theo.
 - [Still](https://games.flisk.si/play/cosmintrica-itch-io-still) - A separate Unreal Engine 5.9 copy of the author's AI MegaJam game, with a boy modeled in Tripo Studio; there is a demo, and the scene was recorded frame by frame. By @cosmintrica.
-- [The Curse of Machhapuchhre, a climbing adventure](https://games.flisk.si/play/curse-machhapuchre-bbibek-xyz) - Follow your father up the mountain nobody climbs, after only his journal came back. The author made it to test Opus 5.6. By @morphhyy.
 
 ## Strategy
 

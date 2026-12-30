@@ -1073,23 +1073,6 @@
     "post": "https://x.com/GalZakay/status/2135131760987967897"
   },
   {
-    "id": "curse-machhapuchre-bbibek-xyz",
-    "title": "The Curse of Machhapuchhre, a climbing adventure",
-    "author": "@morphhyy",
-    "url": "https://curse-machhapuchre.bbibek.xyz/",
-    "thumb": "https://curse-machhapuchre.bbibek.xyz/og.jpg",
-    "category": "Explore",
-    "kind": "explore/story",
-    "about": [
-      "mountains"
-    ],
-    "madeWith": "Claude Opus 5.6",
-    "description": "Follow your father up the mountain nobody climbs, after only his journal came back. The author made it to test Opus 5.6.",
-    "added": "2026-12-21",
-    "embed": true,
-    "post": "https://x.com/morphhyy/status/2135121085704364261"
-  },
-  {
     "id": "cxkki-github-io-looptown",
     "title": "Looptown, an open city that curls over your head",
     "author": "@painszl",
