@@ -118,3 +118,20 @@ body.playing-max { overflow:hidden }
 }
 .prose table { border-collapse:collapse; width:100%; margin:16px 0 }
 .prose td, .prose th { border-top:1px solid #8884; padding:6px 8px; text-align:left; vertical-align:top; font-size:14px }
+
+/* Three similar games on hover, and a game's README (docs/adr/0006). */
+.pop { position:absolute; z-index:50; width:300px; max-width:calc(100vw - 16px); padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--panel); box-shadow:0 12px 32px rgba(0,0,0,.45) }
+.pop p { margin:0; color:var(--muted); font-size:12px }
+.pop a { display:block; padding-top:8px }
+.pop b, .pop small { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.pop small { color:var(--muted); font-size:12px }
+.pop .pill { margin-top:10px; background:var(--bg) }
+.reader { width:min(860px, calc(100vw - 24px)); height:min(760px, calc(100vh - 48px)); padding:0; border:1px solid var(--line); border-radius:16px; background:var(--panel); color:var(--text) }
+.reader[open] { display:flex; flex-direction:column }
+.reader::backdrop { background:rgba(0,0,0,.6) }
+.reader .head { display:flex; align-items:center; gap:8px; padding:12px 20px; border-bottom:1px solid var(--line) }
+.reader h2 { flex:1; min-width:0; margin:0; font-size:15px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.reader .head .pill { flex:none; background:var(--bg) }
+.reader .body { flex:1; min-height:0; color:var(--muted) }
+.reader .body:not(:has(iframe)) { padding:20px }
+.reader iframe { display:block; width:100%; height:100%; border:0 }
