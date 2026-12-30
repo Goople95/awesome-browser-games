@@ -1222,5 +1222,23 @@
     "description": "Swap tiles to rebuild a picture as fast as you can. Matching neighbours join and move together. The daily puzzle is free without an account. Replaying other puzzles can cost gems.",
     "added": "2026-12-26",
     "embed": false
+  },
+  {
+    "id": "orbidraft",
+    "title": "ORBIDRAFT",
+    "author": "treemiddle",
+    "url": "https://treemiddle.github.io/orbidraft/",
+    "thumb": "https://treemiddle.github.io/orbidraft/og-image.png",
+    "category": "Puzzle",
+    "kind": "puzzle/merge",
+    "about": [
+      "space"
+    ],
+    "play": [
+      "daily"
+    ],
+    "description": "Drop celestial orbs into a cosmic chamber, trigger chain merges with Nova Bombs, Gravity Vortexes, and Phase Drills, and draft from 20 roguelike relics with 8 duo synergies. Includes 4 free pilots and a 40-drop UTC Daily Showdown with zero ads or sign-up.",
+    "added": "2026-12-29",
+    "embed": true
   }
 ]
