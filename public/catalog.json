@@ -1222,5 +1222,104 @@
     "description": "Swap tiles to rebuild a picture as fast as you can. Matching neighbours join and move together. The daily puzzle is free without an account. Replaying other puzzles can cost gems.",
     "added": "2026-12-26",
     "embed": false
+  },
+  {
+    "id": "orbidraft",
+    "title": "ORBIDRAFT",
+    "author": "treemiddle",
+    "url": "https://treemiddle.github.io/orbidraft/",
+    "thumb": "https://treemiddle.github.io/orbidraft/og-image.png",
+    "category": "Puzzle",
+    "kind": "puzzle/merge",
+    "about": [
+      "space"
+    ],
+    "play": [
+      "daily"
+    ],
+    "description": "Drop celestial orbs into a cosmic chamber, trigger chain merges with Nova Bombs, Gravity Vortexes, and Phase Drills, and draft from 20 roguelike relics with 8 duo synergies. Includes 4 free pilots and a 40-drop UTC Daily Showdown with zero ads or sign-up.",
+    "added": "2026-12-29",
+    "embed": true
+  },
+  {
+    "id": "jolly-taps",
+    "title": "Jolly Taps",
+    "author": "Jolly Taps",
+    "url": "https://jollytaps.com/",
+    "thumb": "https://jollytaps.com/share.png",
+    "category": "Arcade",
+    "kind": "arcade/collection",
+    "play": [
+      "daily"
+    ],
+    "description": "Small games for phone or computer: arcade, puzzle, tower defense and quizzes, with leaderboards and a new three-game challenge every day. No sign-up.",
+    "added": "2026-12-29",
+    "embed": false
+  },
+  {
+    "id": "sandwake",
+    "title": "Sandwake",
+    "author": "NINJABOI07",
+    "url": "https://sandwake-rooms.ninjaboi07.workers.dev/play/",
+    "thumb": "https://sandwake-rooms.ninjaboi07.workers.dev/p1/share.jpg",
+    "category": "Driving and flying",
+    "kind": "driving/racing",
+    "about": [
+      "machines"
+    ],
+    "play": [
+      "friends"
+    ],
+    "madeWith": "Claude Opus 5.6",
+    "description": "Race a hoverbike through desert ruins, where riding close to the stone makes you faster. Ride alone, in a career, or online with up to eight riders through an invite link. Keyboard, gamepad, or your thumbs on a phone held sideways.",
+    "added": "2026-12-29",
+    "embed": true
+  },
+  {
+    "id": "wordjump",
+    "title": "WordJump",
+    "author": "Ryan Cole",
+    "url": "https://wordjump.fun/",
+    "thumb": "https://wordjump.fun/og/classic.png",
+    "category": "Puzzle",
+    "kind": "puzzle/word",
+    "play": [
+      "daily"
+    ],
+    "description": "A free daily word ladder game: change one letter at a time to climb from the start word to the target word, with every step a real word. Has a daily puzzle, unlimited practice, a word ladder solver and printable worksheets. No account needed.",
+    "added": "2026-12-30",
+    "embed": false,
+    "post": "https://x.com/mon_YST/status/2134253779814142026"
+  },
+  {
+    "id": "rungaroo",
+    "title": "Rungaroo",
+    "author": "Loehr Impact Ventures LLC",
+    "url": "https://www.rungaroo.com/?utm_source=flisk_awesome_browser_games&utm_medium=directory&utm_campaign=rg_b3_1229&utm_content=submission",
+    "kind": "puzzle/word",
+    "category": "Puzzle",
+    "description": "Free daily word ladder: change one letter at a time to get from the start word to the target, and every step must be a real word. A four-letter and a five-letter ladder each day.",
+    "play": [
+      "daily"
+    ],
+    "added": "2026-12-29",
+    "embed": false
+  },
+  {
+    "id": "just-the-wind",
+    "title": "Just the Wind",
+    "author": "Landon Hopkins",
+    "url": "https://run.world/newlandolrian/just-the-wind",
+    "thumb": "https://justthewindgame.com/art/og.jpg",
+    "category": "Idle",
+    "kind": "idle/clicker",
+    "about": [
+      "winter",
+      "money",
+      "machines"
+    ],
+    "description": "You are a small thief living under the snow of a fancy ski resort. Take burgers, skis and grand pianos through the floor and turn them into a secret base full of machines, while everybody says it was just the wind. Free, no ads, no account needed.",
+    "added": "2026-12-29",
+    "embed": false
   }
 ]
