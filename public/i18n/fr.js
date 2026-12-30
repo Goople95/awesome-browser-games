@@ -18,6 +18,7 @@ export const text = {
   'Page not found': 'Page introuvable', 'That game is not in the catalog.': 'Ce jeu n’est pas dans le catalogue.',
   'Could not load the games': 'Impossible de charger les jeux', 'Reload the page to try again.': 'Rechargez la page pour réessayer.',
   'Report': 'Signaler', 'Fullscreen': 'Plein écran', 'Exit fullscreen': 'Quitter le plein écran', 'Fullscreen (F)': 'Plein écran (F)', 'Play on {host}': 'Jouer sur {host}', 'Loading game': 'Chargement du jeu',
+  'Similar games': 'Jeux similaires', 'On GitHub': 'Sur GitHub', 'Close': 'Fermer', 'Loading…': 'Chargement…', 'This repository has no README.': 'Ce dépôt n’a pas de README.', 'GitHub is limiting requests from your network right now.': 'GitHub limite pour le moment les requêtes de votre réseau.', 'The README could not be loaded.': 'Le README n’a pas pu être chargé.',
   'Up next': 'À suivre', 'All games': 'Tous les jeux', 'Share': 'Partager', 'Save': 'Enregistrer', 'Saved (button)': 'Enregistré', 'Link copied': 'Lien copié', 'Author': 'Auteur',
   'The author\'s post on X': 'La publication de l’auteur sur X', 'Report this game': 'Signaler ce jeu',
   'Tell us this game is illegal, copied, shows personal data or is not safe for children': 'Dites-nous si ce jeu est illégal, copié, montre des données personnelles ou ne convient pas aux enfants',

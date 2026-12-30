@@ -1,5 +1,6 @@
 import { AFTER, https, LEAST, pickAd, pickFor, topicsOfList } from '/ad.js';
 import { canonicalOf } from '/address.js';
+import { hover, openReadme, repoOf } from '/more.js';
 import { upNext } from '/next.js';
 import { homeOrder } from '/order.js';
 import { addressOf, choiceCookies, HTML_LANG, LANGS, pickLang, split, translate } from '/lang.js';
@@ -101,7 +102,7 @@ function kindName(game) {
 }
 
 function card(game) {
-  return el('a', { class: 'card', href: link(`/play/${game.id}`), 'data-nav': '', onpointerenter: () => warm(game), ontouchstart: () => warm(game) },
+  return el('a', { class: 'card', href: link(`/play/${game.id}`), 'data-nav': '', 'data-game': game.id, onpointerenter: () => warm(game), ontouchstart: () => warm(game) },
     thumb(game, { loading: 'lazy' }),
     el('div', { class: 'meta' },
       el('span', { class: 'avatar' }, game.author.replace(/^@/, '')[0]),
@@ -123,6 +124,21 @@ function adCard(c) {
         el('p', {}, c.text),
         el('p', {}, el('b', { class: 'label' }, c.label), ` · ${c.by}`, https(c.report) && ' · ', https(c.report) && el('a', { class: 'report', href: c.report, target: '_blank', rel: 'noopener' }, t('Report'))))));
 }
+
+const readmeButton = (game, cls) => repoOf(game) && el('button', { type: 'button', class: cls, onclick: () => openReadme(game, {
+  github: t('On GitHub'), close: t('Close'), loading: t('Loading…'), none: t('This repository has no README.'),
+  limited: t('GitHub is limiting requests from your network right now.'), failed: t('The README could not be loaded.'),
+}) }, 'README');
+
+// What resting on a card shows: three games like it, by the same rule as "Up next" (docs/adr/0006).
+const hidePop = hover((id) => {
+  const game = games.find((g) => g.id === id);
+  return el('div', { class: 'pop', role: 'group', 'aria-label': t('Similar games') },
+    el('p', {}, t('Similar games')),
+    ...upNext(games, game, 3).map((other) => el('a', { href: link(`/play/${other.id}`), 'data-nav': '' },
+      el('b', {}, other.title), el('small', {}, `${kindName(other)} · ${other.author}`))),
+    readmeButton(game, 'pill'));
+});
 
 const empty = (title, text) => el('div', { class: 'empty' }, el('h2', {}, title), el('p', {}, text));
 
@@ -288,6 +304,7 @@ function play(game) {
         el('span', { class: 'spacer' }),
         game.embed && el('button', { type: 'button', class: 'pill accent', onclick: () => frame.full(true) }, icon('full'), t('Fullscreen')),
         game.post && el('a', { class: 'pill', href: game.post, target: '_blank', rel: 'noopener', title: t('The author\'s post on X') }, icon('post'), t('Author')),
+        readmeButton(game, 'pill'),
         el('button', { type: 'button', class: 'pill', onclick: () => share(game) }, icon('share'), t('Share')),
         save,
         el('a', { class: 'pill', href: `https://github.com/flisk-sh/awesome-browser-games/issues/new?template=report-game.yml&title=${encodeURIComponent(`Report: ${game.id}`)}&game=${encodeURIComponent(`${location.origin}/play/${game.id}`)}`, target: '_blank', rel: 'noopener', title: t('Tell us this game is illegal, copied, shows personal data or is not safe for children') }, t('Report this game'))),
@@ -324,6 +341,7 @@ function render() {
   else if (path === '/saved') content = [grid(games.filter((g) => isSaved(g.id) && matches(g)), t('Nothing saved yet'), t('Press Save on a game to keep it here.'))];
   else if (path === '/how') content = how();
   else content = [empty(t('Page not found'), t('That game is not in the catalog.'))];
+  hidePop();
   view.replaceChildren(...content);
   document.title = game ? t('{title} · Flisk Games', { title: game.title }) : t('Flisk Games · Play in your browser');
   for (const old of document.querySelectorAll('link[rel=canonical], link[rel=alternate][hreflang]')) old.remove();

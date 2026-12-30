@@ -18,6 +18,7 @@ export const text = {
   'Page not found': '找不到页面', 'That game is not in the catalog.': '目录里没有这个游戏。',
   'Could not load the games': '游戏加载失败', 'Reload the page to try again.': '请刷新页面重试。',
   'Report': '举报', 'Fullscreen': '全屏', 'Exit fullscreen': '退出全屏', 'Fullscreen (F)': '全屏（F）', 'Play on {host}': '前往 {host} 游玩', 'Loading game': '游戏加载中',
+  'Similar games': '相似游戏', 'On GitHub': '在 GitHub 上查看', 'Close': '关闭', 'Loading…': '加载中…', 'This repository has no README.': '这个仓库没有 README。', 'GitHub is limiting requests from your network right now.': 'GitHub 目前限制了来自你网络的请求。', 'The README could not be loaded.': '无法加载 README。',
   'Up next': '接下来玩', 'All games': '全部游戏', 'Share': '分享', 'Save': '收藏', 'Saved (button)': '已收藏', 'Link copied': '链接已复制', 'Author': '作者',
   'The author\'s post on X': '作者在 X 上的帖子', 'Report this game': '举报此游戏',
   'Tell us this game is illegal, copied, shows personal data or is not safe for children': '如果此游戏违法、抄袭、泄露个人信息或不适合儿童，请告诉我们',
